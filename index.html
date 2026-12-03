@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αλήθεια ή AI;</title>
+<meta name="description" content="Έλεγξε αν μια φωτογραφία, ένα βίντεο, ένα τραγούδι ή ένα κείμενο φτιάχτηκε με τεχνητή νοημοσύνη. Δωρεάν, χωρίς να φεύγει τίποτα από τη συσκευή σου.">
+<meta name="theme-color" content="#5b2bd6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Αλήθεια ή AI">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🔍</text></svg>">
+<!-- Αλήθεια ή AI; — Έκδοση 2 · 28-11-2026 — Christos S Magides — Με την επιφύλαξη παντός δικαιώματος -->
+<style>
+:root{
+  --violet:#5b2bd6; --violet2:#8a3ffc; --pink:#e0469b;
+  --ink:#1d1830; --soft:#5d5675; --bg:#f6f3ff; --card:#ffffff;
+  --ai:#d6336c; --aibg:#ffe3ee; --maybe:#e8590c; --maybebg:#fff0e0;
+  --hu:#2b8a3e; --hubg:#e3f9e8; --cam:#b08900; --cambg:#fff8d6;
+  --unk:#495057; --unkbg:#eef0f3;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+@media (min-width:700px){html{font-size:21px}.tabs button{font-size:.85rem!important}}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,var(--violet),var(--violet2) 55%,var(--pink));color:#fff;padding:18px 18px 26px;text-align:center}
+.lang{display:flex;justify-content:flex-end;gap:8px}
+.lang button{background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer}
+.lang button.on{background:#fff;color:var(--violet);border-color:#fff;font-weight:700}
+h1{font-size:2.3rem;margin:10px 0 4px;letter-spacing:.5px}
+header p{margin:0 auto;max-width:640px;font-size:1.05rem;opacity:.95}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:820px;margin:-16px auto 0;padding:0 12px;position:relative}
+.tabs button{min-width:0;background:#fff;border:3px solid transparent;border-radius:16px;padding:10px 2px;font-size:.74rem;font-weight:700;color:var(--violet);cursor:pointer;box-shadow:0 4px 14px rgba(70,30,160,.15);line-height:1.25}
+.tabs button span{display:block;font-size:1.6rem}
+.tabs button.on{border-color:var(--violet);background:#efe8ff}
+main{max-width:820px;margin:0 auto;padding:18px 12px 30px}
+section{display:none}
+section.on{display:block}
+.card{background:var(--card);border-radius:20px;padding:20px;margin:0 0 16px;box-shadow:0 3px 14px rgba(60,30,130,.08)}
+.drop{display:block;border:4px dashed #b9a5f5;border-radius:22px;text-align:center;padding:28px 14px;background:#fbf9ff;cursor:pointer;transition:.2s}
+.drop.over{background:#efe8ff;border-color:var(--violet)}
+.drop .big{font-size:3rem;line-height:1}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;border:0;border-radius:14px;padding:14px 22px;font-size:1.1rem;font-weight:700;cursor:pointer;text-decoration:none;margin-top:12px}
+.btn:active{transform:scale(.98)}
+.hint{color:var(--soft);font-size:.9rem;margin-top:10px}
+.preview{text-align:center;margin:0 0 14px}
+.preview img,.preview video{max-width:100%;max-height:360px;border-radius:14px}
+.preview audio{width:100%}
+.fname{font-size:.85rem;color:var(--soft);word-break:break-all;text-align:center;margin-bottom:10px}
+.verdict{border-radius:20px;padding:18px;margin-bottom:14px;border:3px solid}
+.verdict .em{font-size:2.6rem;line-height:1}
+.verdict h2{margin:6px 0 6px;font-size:1.45rem;line-height:1.3}
+.verdict p{margin:0;font-size:1rem}
+.v-ai{background:var(--aibg);border-color:var(--ai)} .v-ai h2{color:var(--ai)}
+.v-maybeai{background:var(--maybebg);border-color:var(--maybe)} .v-maybeai h2{color:var(--maybe)}
+.v-human{background:var(--hubg);border-color:var(--hu)} .v-human h2{color:var(--hu)}
+.v-camera{background:var(--cambg);border-color:var(--cam)} .v-camera h2{color:#8a6a00}
+.v-unknown{background:var(--unkbg);border-color:var(--unk)} .v-unknown h2{color:var(--unk)}
+h3{font-size:1.15rem;margin:16px 0 8px;color:var(--violet)}
+ul.sig{list-style:none;padding:0;margin:0}
+ul.sig li{padding:10px 12px;border-radius:12px;margin-bottom:8px;background:#f7f5fc;font-size:.95rem;border-left:6px solid #ccc}
+ul.sig li.aiS{border-color:var(--ai)} ul.sig li.aiW{border-color:var(--maybe)}
+ul.sig li.huS{border-color:var(--hu)} ul.sig li.huW{border-color:var(--cam)} ul.sig li.info{border-color:#adb5bd}
+.links a{display:block;background:#fff;border:2px solid #d9cdfa;border-radius:14px;padding:12px 14px;margin-bottom:10px;color:var(--ink);text-decoration:none;font-size:.95rem}
+.links a b{color:var(--violet)}
+textarea{width:100%;min-height:180px;border:3px solid #d9cdfa;border-radius:16px;padding:14px;font-size:1rem;font-family:inherit;resize:vertical}
+textarea:focus{outline:none;border-color:var(--violet)}
+.note{background:#fff8d6;border-radius:14px;padding:12px 14px;font-size:.92rem;margin-top:12px}
+.tips h3{margin-top:4px}
+.tips ul{padding-left:22px;margin:0 0 8px}
+.tips li{margin-bottom:6px}
+.layers{counter-reset:l;list-style:none;padding:0}
+.layers li{background:#f7f5fc;border-radius:14px;padding:12px 14px 12px 52px;margin-bottom:10px;position:relative}
+.layers li::before{counter-increment:l;content:counter(l);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;text-align:center;line-height:30px}
+.src a{color:var(--violet);word-break:break-word}
+.src li{margin-bottom:6px;font-size:.9rem}
+.spinner{text-align:center;font-size:1.1rem;color:var(--violet);padding:20px}
+footer{text-align:center;color:var(--soft);font-size:.8rem;padding:10px 12px 30px}
+footer a{color:var(--violet);text-decoration:none}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.paste{display:block;width:100%;background:linear-gradient(135deg,#e0469b,#8a3ffc);color:#fff;border:0;border-radius:22px;padding:22px 10px;font-size:1.5rem;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(160,40,140,.3)}
+.paste small{display:block;font-size:.85rem;font-weight:500;opacity:.95;margin-top:4px}
+.or{text-align:center;color:var(--soft);margin:14px 0 10px;font-weight:600}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0;border:3px solid #d9cdfa;border-radius:14px;padding:12px;font-size:1rem;font-family:inherit}
+.row input:focus{outline:none;border-color:var(--violet)}
+.row .btn{margin-top:0;padding:12px 16px}
+.fileBtn{display:block;text-align:center;background:#fff;border:3px solid var(--violet);color:var(--violet);border-radius:16px;padding:14px;font-size:1.1rem;font-weight:700;cursor:pointer}
+.fileBtn.over{background:#efe8ff}
+.install{background:#e8f4ff;border-radius:16px;padding:12px 14px;font-size:.92rem;margin-bottom:16px;position:relative;padding-right:40px}
+.install button{position:absolute;right:8px;top:6px;background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--soft)}
+.msg{background:#fff;border-radius:16px;padding:14px;border:3px solid #d9cdfa}
+.priv{font-size:.95rem;color:var(--hu);font-weight:600;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lang"><button data-l="el">Ελληνικά</button><button data-l="en">English</button></div>
+  <h1 data-t="title"></h1>
+  <p data-t="sub"></p>
+</header>
+
+<nav class="tabs">
+  <button data-p="check" class="on"><span>🔍</span><i data-t="tabCheck" style="font-style:normal"></i></button>
+  <button data-p="tips"><span>👁️</span><i data-t="tabTips" style="font-style:normal"></i></button>
+  <button data-p="how"><span>💡</span><i data-t="tabHow" style="font-style:normal"></i></button>
+</nav>
+
+<main>
+  <!-- ΕΛΕΓΧΟΣ -->
+  <section id="p_check" class="on">
+    <div class="install" id="install" style="display:none"><span data-t="installTip"></span><button id="installX" aria-label="x">✕</button></div>
+    <div class="card">
+      <button class="paste" id="pasteBtn"><span data-t="pasteBig"></span><small data-t="pasteSmall"></small></button>
+      <div class="or" data-t="or"></div>
+      <label class="fileBtn" id="drop" for="fileIn">📂 <span data-t="choose"></span></label>
+      <input type="file" id="fileIn" accept="image/*,video/*,audio/*,.heic,.heif,.webp,.avif,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm" style="display:none">
+      <div class="or" data-t="or"></div>
+      <div class="row"><input id="anyIn" type="text" inputmode="url" autocomplete="off"><button class="btn" id="anyBtn" data-t="checkBtn"></button></div>
+      <div class="hint" data-t="anyHint"></div>
+    </div>
+    <div id="out"></div>
+  </section>
+
+  <!-- ΣΥΜΒΟΥΛΕΣ -->
+  <section id="p_tips"><div class="card tips" data-t="tipsBody"></div></section>
+
+  <!-- ΠΩΣ ΔΟΥΛΕΥΕΙ -->
+  <section id="p_how"><div class="card" data-t="howBody"></div></section>
+</main>
+
+<footer>
+  <div class="priv" data-t="privacy"></div>
+  Christos S Magides · <a id="mailLink" href="#">✏ <span data-t="writeMe"></span></a> · <span data-t="version"></span>
+</footer>
+
+<script>
+/* ============ ΚΕΙΜΕΝΑ ΣΕ ΔΥΟ ΓΛΩΣΣΕΣ ============ */
+const T={
+el:{
+ title:"Αλήθεια ή AI;",
+ tabCheck:"Έλεγχος",
+ foundText:"🔎 Τι βρέθηκε στο κείμενο",
+ installTip:"📲 <b>Βάλ' τη στην οθόνη σου:</b> Safari → ⬆️ → «Προσθήκη στην οθόνη Αφετηρίας».",
+ pasteBig:"📋 Επικόλληση και έλεγχος",
+ pasteSmall:"Αντίγραψε πρώτα μια εικόνα, έναν σύνδεσμο ή ένα κείμενο, και πάτα εδώ",
+ or:"ή",
+ checkBtn:"Έλεγξε",
+ anyHint:"Γράψε ή επικόλλησε εδώ έναν σύνδεσμο ή ένα κείμενο.",
+ pasteFallback:"👉 Το κινητό δεν μου έδωσε το περιεχόμενο. Πάτησε παρατεταμένα μέσα στο κουτί, διάλεξε «Επικόλληση» και μετά «Έλεγξε».",
+ pastedImg:"Η εικόνα ήρθε με αντιγραφή. Η αντιγραφή σβήνει τα περισσότερα στοιχεία προέλευσης· για πιο σίγουρο αποτέλεσμα, διάλεξε το ίδιο το αρχείο.",
+ linkLoading:"⏳ Κατεβάζω και εξετάζω τον σύνδεσμο…",
+ socialTitle:"Από αυτή την υπηρεσία δεν γίνεται έλεγχος με σύνδεσμο",
+ socialBody:"Το Facebook, το Instagram, το TikTok, το X, το YouTube, το Viber και το WhatsApp κρύβουν τα αρχεία πίσω από τον λογαριασμό σου και σβήνουν όλες τις ετικέτες προέλευσης. Κανένα πρόγραμμα στον κόσμο δεν μπορεί να τα ελέγξει από τον σύνδεσμο.<br><br><b>Τι μπορείς να κάνεις:</b> ψάξε την πηγή με το Google Lens, και διάβασε την καρτέλα «Μάθε να ξεχωρίζεις».",
+ e_noproxy:"Ο έλεγχος συνδέσμων δουλεύει όταν η εφαρμογή είναι ανεβασμένη στον ιστότοπό της. Εδώ, κατέβασε το αρχείο και πάτα «Διάλεξε αρχείο».",
+ e_nomedia:"Η σελίδα δεν έχει εικόνα, βίντεο ή ήχο που να μπορώ να ελέγξω.",
+ e_status:"Η σελίδα δεν απάντησε ή δεν επιτρέπει να διαβαστεί.",
+ e_too_big:"Το αρχείο είναι πολύ μεγάλο (πάνω από 60 MB). Κατέβασέ το και διάλεξέ το από το κινητό.",
+ e_type:"Ο σύνδεσμος δεν οδηγεί σε εικόνα, βίντεο ή ήχο.",
+ e_bad:"Ο σύνδεσμος δεν είναι σωστός.",
+ fromLink:"Ελέγχθηκε από σύνδεσμο: ",
+ fromPage:"Ελέγχθηκε η κύρια εικόνα ή το βίντεο της σελίδας",
+ sub:"Έλεγξε αν μια φωτογραφία, ένα βίντεο, ένα τραγούδι ή ένα κείμενο φτιάχτηκε με τεχνητή νοημοσύνη. Τίμια: όταν δεν ξέρουμε, το λέμε.",
+ tabFile:"Φωτογραφία<br>Βίντεο · Ήχος", tabText:"Κείμενο", tabTips:"Μάθε να<br>ξεχωρίζεις", tabHow:"Πώς<br>δουλεύει",
+ dropTitle:"Ρίξε εδώ μια φωτογραφία, ένα βίντεο ή ένα τραγούδι",
+ choose:"Διάλεξε αρχείο (φωτογραφία, βίντεο, τραγούδι)",
+ dropHint:"Το αρχείο ελέγχεται μόνο μέσα στη συσκευή σου. Για καλύτερο αποτέλεσμα χρησιμοποίησε το αρχικό αρχείο, όχι στιγμιότυπο οθόνης ή αρχείο από κοινωνικό δίκτυο.",
+ reading:"⏳ Εξετάζω το αρχείο…",
+ found:"🔎 Τι βρέθηκε μέσα στο αρχείο",
+ nothingFound:"Δεν βρέθηκε καμία πληροφορία για την προέλευσή του.",
+ next:"🧭 Επόμενοι έλεγχοι (ανοίγουν σε νέα σελίδα)",
+ l_cc:"<b>Επαλήθευση ψηφιακής ταυτότητας (Content Credentials)</b><br>Ελέγχει πλήρως την υπογραφή C2PA: ποιος την έβαλε και αν το αρχείο άλλαξε μετά.",
+ l_synth:"<b>Έλεγχος SynthID (Google και συνεργάτες)</b><br>Βρίσκει το αόρατο σημάδι που βάζουν Google, OpenAI, NVIDIA και άλλοι. Δεν βρίσκει δημιουργίες άλλων εταιρειών.",
+ l_lens:"<b>Από πού προέρχεται η εικόνα; (Google Lens)</b><br>Ψάξε αν η ίδια εικόνα υπάρχει αλλού και ποια είναι η αρχική πηγή.",
+ l_deezer:"<b>Ανιχνευτής μουσικής AI της Deezer</b><br>Ελέγχει τραγούδια σε λίστες Spotify, Apple Music κ.ά. (δηλωμένη ακρίβεια 99,8% για Suno και Udio).",
+ v_ai:["🤖","Το ίδιο το αρχείο δηλώνει ότι φτιάχτηκε με AI","Βρέθηκε επίσημη ετικέτα ή καθαρό ίχνος προγράμματος τεχνητής νοημοσύνης. Είναι η πιο σίγουρη ένδειξη που υπάρχει."],
+ v_maybeai:["🟠","Πιθανόν φτιαγμένο ή πειραγμένο με AI","Βρέθηκαν ενδείξεις, όχι όμως επίσημη ετικέτα. Δες παρακάτω τι ακριβώς βρέθηκε."],
+ v_human:["✅","Έχει ψηφιακή ταυτότητα αληθινής λήψης","Βρέθηκε ψηφιακή ταυτότητα (C2PA) που δηλώνει λήψη από κάμερα ή κινητό, χωρίς κανένα σημάδι AI. Για πλήρη έλεγχο της υπογραφής πάτα την «Επαλήθευση ψηφιακής ταυτότητας» παρακάτω."],
+ v_camera:["🟡","Έχει στοιχεία κάμερας, αλλά δεν είναι απόδειξη","Το αρχείο γράφει από ποια κάμερα ή ποιο κινητό προέρχεται. Είναι καλό σημάδι, όμως αυτά τα στοιχεία αλλάζουν εύκολα."],
+ v_unknown:["❔","Χωρίς απόδειξη: δεν μπορώ να ξέρω","Δεν βρέθηκε ούτε απόδειξη ανθρώπου ούτε σημάδι AI. Αυτό ΔΕΝ σημαίνει ότι είναι αληθινό ούτε ότι είναι ψεύτικο. Κάνε τους ελέγχους παρακάτω και ρώτα: ποια είναι η πηγή;"],
+ textTitle:"Επικόλλησε εδώ το κείμενο που θέλεις να ελέγξεις",
+ textBtn:"Έλεγξε το κείμενο",
+ textNote:"⚠️ Εδώ δεν «μαντεύουμε» από το ύφος. Οι επιστημονικές μελέτες δείχνουν ότι τα προγράμματα που το κάνουν κατηγορούν συχνά αθώους ανθρώπους. Ψάχνουμε μόνο <b>ίχνη</b> που αφήνει η αντιγραφή από μια συνομιλία με AI. Η αναγνώριση του «γραφικού χαρακτήρα» κάθε AI έρχεται σε επόμενη έκδοση.",
+ textEmpty:"Γράψε ή επικόλλησε πρώτα ένα κείμενο.",
+ tv_ai:["🤖","Βρέθηκαν ίχνη από συνομιλία με AI","Το κείμενο περιέχει φράσεις ή σημάδια που αφήνει σχεδόν πάντα η αντιγραφή απευθείας από ένα πρόγραμμα AI."],
+ tv_maybe:["🟠","Βρέθηκαν φράσεις που αφήνουν συχνά τα AI","Δεν είναι απόδειξη: και άνθρωποι γράφουν έτσι. Είναι όμως λόγος να ρωτήσεις από πού προέρχεται το κείμενο."],
+ tv_none:["❔","Δεν βρέθηκε κανένα ίχνος","Αυτό ΔΕΝ αποδεικνύει ότι το έγραψε άνθρωπος. Σημαίνει μόνο ότι δεν υπάρχουν ξεχασμένα σημάδια αντιγραφής."],
+ tipsBody:`<h3>📷 Φωτογραφίες</h3><ul>
+<li>Κοίτα <b>χέρια, δάχτυλα, αυτιά, δόντια</b>: λάθος αριθμός ή παράξενα σχήματα.</li>
+<li><b>Γράμματα και πινακίδες</b> στο φόντο: συχνά είναι ακατάληπτα.</li>
+<li><b>Σκιές, αντανακλάσεις, γυαλιά</b>: δεν ταιριάζουν με το φως.</li>
+<li>Δέρμα υπερβολικά λείο, «γυαλιστερό», σαν πλαστικό.</li>
+<li>Φόντο που «λιώνει» ή αντικείμενα που ενώνονται μεταξύ τους.</li></ul>
+<h3>🎬 Βίντεο</h3><ul>
+<li>Πρόσωπα που αλλάζουν ελαφρά από στιγμή σε στιγμή.</li>
+<li>Κινήσεις που δεν υπακούουν στη φυσική: αντικείμενα που εμφανίζονται ή εξαφανίζονται.</li>
+<li>Χείλη που δεν ταιριάζουν ακριβώς με τη φωνή.</li>
+<li>Σημάδι στη γωνία (π.χ. το σύννεφο του Sora) ή σημάδι που κάποιος έκοψε.</li></ul>
+<h3>🎵 Μουσική και φωνές</h3><ul>
+<li>Φωνή χωρίς ανάσες ή με «μεταλλικό» ήχο στις ψηλές νότες.</li>
+<li>Στίχοι γενικόλογοι, που επαναλαμβάνονται χωρίς νόημα.</li>
+<li>Καλλιτέχνης με πολλά τραγούδια, αλλά χωρίς συναυλίες, συνεντεύξεις ή φωτογραφίες.</li>
+<li>⚠️ Τηλεφώνημα με φωνή αγαπημένου που ζητά χρήματα: κλείσε και πάρε εσύ τον ίδιο στο γνωστό του τηλέφωνο.</li></ul>
+<h3>📝 Κείμενα</h3><ul>
+<li>Τέλεια ορθογραφία, αλλά γενικά λόγια χωρίς προσωπικές λεπτομέρειες.</li>
+<li>Πολλές λίστες, έντονα γράμματα και «συμπερασματικά» κλεισίματα.</li>
+<li>Ξεχασμένες φράσεις όπως «Ελπίζω να σας βοηθήσει!» ή «Θέλετε να το κάνω πιο σύντομο;».</li></ul>
+<h3>🌟 Η χρυσή ερώτηση</h3>
+<p><b>«Ποια είναι η πηγή;»</b> Ποιος το δημοσίευσε πρώτος; Το αναφέρουν και άλλες αξιόπιστες πηγές; Αυτή η ερώτηση προστατεύει περισσότερο από κάθε πρόγραμμα, γιατί ισχύει και για ό,τι φτιάξει η τεχνολογία του αύριο.</p>`,
+ howBody:`<h3 style="margin-top:0">🧠 Η φιλοσοφία μας</h3>
+<p>Αντί να ρωτάμε μόνο «είναι AI;», ρωτάμε πρώτα <b>«έχει απόδειξη ότι το έφτιαξε άνθρωπος;»</b>. Όπως λέει και η Google για τα νέα της κινητά, το περιεχόμενο χωρίζεται καλύτερα σε αυτό που έχει επαληθεύσιμη απόδειξη προέλευσης και σε αυτό που δεν έχει.</p>
+<h3>🪜 Τρία επίπεδα ελέγχου</h3>
+<ol class="layers">
+<li><b>Απόδειξη ανθρώπου:</b> ψηφιακή ταυτότητα C2PA από κάμερα ή κινητό (Leica, Sony, Nikon, Google Pixel, Samsung κ.ά.).</li>
+<li><b>Απόδειξη AI:</b> επίσημες ετικέτες (C2PA, IPTC «trainedAlgorithmicMedia»), ρυθμίσεις προγραμμάτων όπως το Stable Diffusion και το ComfyUI, ονόματα όπως Midjourney, DALL·E, Firefly, Suno.</li>
+<li><b>Τίμια απάντηση:</b> «δηλώνει AI», «πιθανόν AI», «ψηφιακή ταυτότητα λήψης», «στοιχεία κάμερας» ή «δεν μπορώ να ξέρω».</li></ol>
+<h3>🔒 Ιδιωτικότητα</h3>
+<p>Όλος ο έλεγχος γίνεται <b>μέσα στη δική σου συσκευή</b>. Τίποτα δεν ανεβαίνει πουθενά. Η εφαρμογή δουλεύει ακόμη και χωρίς διαδίκτυο.</p>
+<h3>⚖️ Τι δεν μπορεί να κάνει (ακόμη)</h3>
+<ul><li>Τα κοινωνικά δίκτυα και τα στιγμιότυπα οθόνης σβήνουν συχνά τις ετικέτες. Τότε η απάντηση είναι «δεν μπορώ να ξέρω».</li>
+<li>Το αόρατο σημάδι SynthID διαβάζεται μόνο από την υπηρεσία της Google, γι' αυτό σε στέλνουμε εκεί.</li>
+<li>Εδώ ελέγχεται η ύπαρξη της υπογραφής C2PA, όχι η κρυπτογραφική της εγκυρότητα. Για πλήρη επαλήθευση υπάρχει ο σύνδεσμος «Content Credentials».</li></ul>
+<h3>🛤️ Επόμενα στάδια</h3>
+<ul><li>Ανιχνευτής μουσικής AI μέσα στην εφαρμογή.</li>
+<li>Αναγνώριση του «γραφικού χαρακτήρα» κάθε AI στα ελληνικά, ένα πεδίο που δεν έχει μελετηθεί σχεδόν καθόλου.</li></ul>
+<h3>📚 Πηγές της έρευνάς μας</h3>
+<ul class="src">
+<li><a href="https://arxiv.org/abs/2502.12150" target="_blank" rel="noopener">Sun κ.ά. (2025): κάθε AI έχει δικό του ύφος· ξεχώρισαν ChatGPT, Claude, Grok, Gemini και DeepSeek με ακρίβεια 97%</a></li>
+<li><a href="https://blog.google/security/pixel-android-trusted-images-c2pa-content-credentials/" target="_blank" rel="noopener">Google: ψηφιακή ταυτότητα C2PA σε κάθε φωτογραφία του Pixel 10</a></li>
+<li><a href="https://deepmind.google/models/synthid/" target="_blank" rel="noopener">Google DeepMind: SynthID</a></li>
+<li><a href="https://www.deezer.com/explore/ai-music-detector/" target="_blank" rel="noopener">Deezer: ανιχνευτής μουσικής AI</a></li>
+<li><a href="https://www.digitaltrends.com/computing/research-shows-you-must-not-put-too-much-faith-in-ai-text-detectors/" target="_blank" rel="noopener">Πανεπιστήμιο Φλόριντας (2026): οι ανιχνευτές κειμένου κάνουν πολλά λάθη</a></li>
+<li><a href="https://c2pa.org/" target="_blank" rel="noopener">C2PA: το ανοιχτό πρότυπο ψηφιακής ταυτότητας</a></li></ul>`,
+ privacy:"🔒 Τα αρχεία σου δεν φεύγουν ποτέ από τη συσκευή σου.",
+ writeMe:"Γράψε μου", mailBody:"Γεια σας κ. Χρίστο,", version:"Έκδοση 2 · 28-11-2026"
+},
+en:{
+ title:"Real or AI?",
+ tabCheck:"Check",
+ foundText:"🔎 What was found in the text",
+ installTip:"📲 <b>Put it on your home screen:</b> Safari → ⬆️ → “Add to Home Screen”. Android: ⋮ → “Install app”.",
+ pasteBig:"📋 Paste and check",
+ pasteSmall:"First copy an image, a link or a text, then tap here",
+ or:"or",
+ checkBtn:"Check",
+ anyHint:"Type or paste a link or a text here.",
+ pasteFallback:"👉 Your phone did not hand me the content. Press and hold inside the box, choose “Paste”, then “Check”.",
+ pastedImg:"The image came by copying. Copying erases most origin data; for a more reliable result, choose the file itself.",
+ linkLoading:"⏳ Downloading and examining the link…",
+ socialTitle:"Links from this service cannot be checked",
+ socialBody:"Facebook, Instagram, TikTok, X, YouTube, Viber and WhatsApp hide files behind your account and erase all origin labels. No program in the world can check them from the link.<br><br><b>What you can do:</b> search for the source with Google Lens, and read the “Learn to tell” tab.",
+ e_noproxy:"Link checking works when the app runs on its own website. Here, download the file and tap “Choose a file”.",
+ e_nomedia:"The page has no image, video or audio I can check.",
+ e_status:"The page did not respond or does not allow reading.",
+ e_too_big:"The file is too large (over 60 MB). Download it and choose it from your phone.",
+ e_type:"The link does not lead to an image, video or audio.",
+ e_bad:"The link is not valid.",
+ fromLink:"Checked from a link: ",
+ fromPage:"The main image or video of the page was checked",
+ sub:"Check whether a photo, a video, a song or a text was made with artificial intelligence. Honestly: when we don't know, we say so.",
+ tabFile:"Photo<br>Video · Audio", tabText:"Text", tabTips:"Learn to<br>tell", tabHow:"How it<br>works",
+ dropTitle:"Drop a photo, a video or a song here",
+ choose:"Choose a file (photo, video, song)",
+ dropHint:"The file is checked only inside your device. For the best result use the original file, not a screenshot or a file downloaded from social media.",
+ reading:"⏳ Examining the file…",
+ found:"🔎 What was found inside the file",
+ nothingFound:"No information about its origin was found.",
+ next:"🧭 Further checks (open in a new page)",
+ l_cc:"<b>Verify Content Credentials</b><br>Fully checks the C2PA signature: who signed it and whether the file changed afterwards.",
+ l_synth:"<b>SynthID check (Google and partners)</b><br>Finds the invisible mark added by Google, OpenAI, NVIDIA and others. It cannot find content from other companies.",
+ l_lens:"<b>Where does this image come from? (Google Lens)</b><br>Search whether the same image exists elsewhere and what its original source is.",
+ l_deezer:"<b>Deezer AI music detector</b><br>Checks songs in Spotify, Apple Music and other playlists (stated accuracy 99.8% for Suno and Udio).",
+ v_ai:["🤖","The file itself declares it was made with AI","An official label or a clear trace of an AI program was found. This is the most reliable sign there is."],
+ v_maybeai:["🟠","Probably made or altered with AI","Signs were found, but not an official label. See below exactly what was found."],
+ v_human:["✅","It carries a digital identity of a real capture","A digital identity (C2PA) declaring capture by a camera or phone was found, with no sign of AI. To fully check the signature, tap “Verify Content Credentials” below."],
+ v_camera:["🟡","It has camera data, but that is not proof","The file states which camera or phone it came from. That is a good sign, but this data is easy to change."],
+ v_unknown:["❔","No proof: I cannot know","Neither proof of a human nor a sign of AI was found. This does NOT mean it is real, nor that it is fake. Try the checks below and ask: what is the source?"],
+ textTitle:"Paste the text you want to check",
+ textBtn:"Check the text",
+ textNote:"⚠️ We do not “guess” from writing style. Scientific studies show that programs which do so often accuse innocent people. We only look for <b>traces</b> left by copying from an AI chat. Recognising each AI's “handwriting” is coming in a later version.",
+ textEmpty:"Please write or paste a text first.",
+ tv_ai:["🤖","Traces of an AI chat were found","The text contains phrases or marks that are almost always left when copying directly from an AI program."],
+ tv_maybe:["🟠","Phrases often left by AI were found","This is not proof: people write like this too. But it is a reason to ask where the text comes from."],
+ tv_none:["❔","No trace was found","This does NOT prove a human wrote it. It only means there are no forgotten copy marks."],
+ tipsBody:`<h3>📷 Photos</h3><ul>
+<li>Look at <b>hands, fingers, ears, teeth</b>: wrong numbers or strange shapes.</li>
+<li><b>Letters and signs</b> in the background are often gibberish.</li>
+<li><b>Shadows, reflections, glasses</b> don't match the light.</li>
+<li>Skin that is too smooth and shiny, like plastic.</li>
+<li>Backgrounds that “melt” or objects that merge together.</li></ul>
+<h3>🎬 Videos</h3><ul>
+<li>Faces that change slightly from moment to moment.</li>
+<li>Movements that ignore physics: objects appearing or vanishing.</li>
+<li>Lips that don't quite match the voice.</li>
+<li>A mark in the corner (e.g. the Sora cloud) or a mark that someone cropped out.</li></ul>
+<h3>🎵 Music and voices</h3><ul>
+<li>A voice that never breathes, or sounds “metallic” on high notes.</li>
+<li>Generic lyrics that repeat without meaning.</li>
+<li>An artist with many songs but no concerts, interviews or photos.</li>
+<li>⚠️ A call with a loved one's voice asking for money: hang up and call them yourself on their known number.</li></ul>
+<h3>📝 Texts</h3><ul>
+<li>Perfect spelling but general words with no personal details.</li>
+<li>Many lists, bold words and “in conclusion” endings.</li>
+<li>Forgotten phrases like “I hope this helps!” or “Would you like me to make it shorter?”.</li></ul>
+<h3>🌟 The golden question</h3>
+<p><b>“What is the source?”</b> Who published it first? Do other reliable sources report it? This question protects you more than any program, because it also works for whatever tomorrow's technology creates.</p>`,
+ howBody:`<h3 style="margin-top:0">🧠 Our philosophy</h3>
+<p>Instead of asking only “is it AI?”, we first ask <b>“is there proof that a human made it?”</b>. As Google says about its new phones, content is better divided into what comes with verifiable proof of how it was made and what does not.</p>
+<h3>🪜 Three levels of checking</h3>
+<ol class="layers">
+<li><b>Proof of a human:</b> a C2PA digital identity from a camera or phone (Leica, Sony, Nikon, Google Pixel, Samsung and others).</li>
+<li><b>Proof of AI:</b> official labels (C2PA, IPTC “trainedAlgorithmicMedia”), settings of programs such as Stable Diffusion and ComfyUI, names such as Midjourney, DALL·E, Firefly, Suno.</li>
+<li><b>An honest answer:</b> “declares AI”, “probably AI”, “digital identity of a capture”, “camera data” or “I cannot know”.</li></ol>
+<h3>🔒 Privacy</h3>
+<p>All checking happens <b>inside your own device</b>. Nothing is uploaded anywhere. The app even works without internet.</p>
+<h3>⚖️ What it cannot do (yet)</h3>
+<ul><li>Social networks and screenshots often erase the labels. Then the answer is “I cannot know”.</li>
+<li>The invisible SynthID mark can only be read by Google's service, so we send you there.</li>
+<li>Here we check that a C2PA signature exists, not its cryptographic validity. The “Content Credentials” link offers full verification.</li></ul>
+<h3>🛤️ Next stages</h3>
+<ul><li>An AI music detector inside the app.</li>
+<li>Recognising each AI's “handwriting” in Greek, a field that has barely been studied.</li></ul>
+<h3>📚 Sources of our research</h3>
+<ul class="src">
+<li><a href="https://arxiv.org/abs/2502.12150" target="_blank" rel="noopener">Sun et al. (2025): each AI has its own style; ChatGPT, Claude, Grok, Gemini and DeepSeek told apart with 97% accuracy</a></li>
+<li><a href="https://blog.google/security/pixel-android-trusted-images-c2pa-content-credentials/" target="_blank" rel="noopener">Google: C2PA digital identity on every Pixel 10 photo</a></li>
+<li><a href="https://deepmind.google/models/synthid/" target="_blank" rel="noopener">Google DeepMind: SynthID</a></li>
+<li><a href="https://www.deezer.com/explore/ai-music-detector/" target="_blank" rel="noopener">Deezer: AI music detector</a></li>
+<li><a href="https://www.digitaltrends.com/computing/research-shows-you-must-not-put-too-much-faith-in-ai-text-detectors/" target="_blank" rel="noopener">University of Florida (2026): text detectors make many mistakes</a></li>
+<li><a href="https://c2pa.org/" target="_blank" rel="noopener">C2PA: the open standard for content provenance</a></li></ul>`,
+ privacy:"🔒 Your files never leave your device.",
+ writeMe:"Write to me", mailBody:"Dear Mr. Christos,", version:"Version 2 · 28-11-2026"
+}};
+
+/* ============ ΓΛΩΣΣΑ ============ */
+let lang=null;
+try{lang=localStorage.getItem('aai_lang')}catch(e){}
+if(lang!=='el'&&lang!=='en') lang=(navigator.language||'').toLowerCase().indexOf('el')===0?'el':'en';
+const t=k=>(T[lang][k]!==undefined?T[lang][k]:T.el[k]);
+let lastFile=null,lastText=null;
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.title=t('title');
+  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=t(e.dataset.t)});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  document.getElementById('anyIn').placeholder=lang==='el'?'Σύνδεσμος ή κείμενο…':'Link or text…';
+  const subj=encodeURIComponent(t('title'));
+  document.getElementById('mailLink').href='mailto:'+['cyp11111','gmail.com'].join('@')+'?subject='+subj+'&body='+encodeURIComponent(t('mailBody')+'\n\n');
+  rerender();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('aai_lang',lang)}catch(e){}applyLang()});
+
+/* ============ ΚΑΡΤΕΛΕΣ ============ */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='p_'+b.dataset.p));
+});
+
+/* ============ ΑΝΑΓΝΩΣΗ ΑΡΧΕΙΟΥ ============ */
+const HEAD=16*1024*1024, TAIL=8*1024*1024;
+async function readParts(file){
+  if(file.size<=HEAD+TAIL) return [new Uint8Array(await file.arrayBuffer())];
+  return [new Uint8Array(await file.slice(0,HEAD).arrayBuffer()), new Uint8Array(await file.slice(file.size-TAIL).arrayBuffer())];
+}
+function latin1(u8){let s='';const C=0x8000;for(let i=0;i<u8.length;i+=C)s+=String.fromCharCode.apply(null,u8.subarray(i,i+C));return s;}
+
+/* EXIF (JPEG, HEIC, TIFF κ.ά.) */
+function parseTiff(u8,o){
+  if(o+8>u8.length)return null;
+  const le=u8[o]===0x49&&u8[o+1]===0x49, be=u8[o]===0x4D&&u8[o+1]===0x4D;
+  if(!le&&!be)return null;
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+  const g16=p=>dv.getUint16(p,le), g32=p=>dv.getUint32(p,le);
+  if(g16(o+2)!==42)return null;
+  const want={0x010F:'make',0x0110:'model',0x0131:'software',0x9003:'date',0x829A:'exposure',0x829D:'fnumber',0x8827:'iso'};
+  const res={};
+  (function ifd(off,depth){
+    const p=o+off; if(depth>2||p+2>u8.length)return;
+    const n=g16(p); if(n>400)return;
+    for(let k=0;k<n;k++){
+      const e=p+2+k*12; if(e+12>u8.length)return;
+      const tag=g16(e),type=g16(e+2),num=g32(e+4);
+      if(tag===0x8769){ifd(g32(e+8),depth+1);continue;}
+      const name=want[tag]; if(!name)continue;
+      if(type===2){
+        const vo=num<=4?e+8:o+g32(e+8); let s='';
+        for(let j=0;j<num&&vo+j<u8.length&&j<120;j++){const c=u8[vo+j];if(c===0)break;s+=String.fromCharCode(c);}
+        s=s.trim(); if(s) res[name]=s;
+      } else res[name]=true;
+    }
+  })(g32(o+4),0);
+  return Object.keys(res).length?res:null;
+}
+function findExif(u8){
+  const n=Math.min(u8.length-12,6*1024*1024);
+  for(let i=0;i<n;i++){
+    if(u8[i]===0x45&&u8[i+1]===0x78&&u8[i+2]===0x69&&u8[i+3]===0x66&&u8[i+4]===0&&u8[i+5]===0){
+      const r=parseTiff(u8,i+6); if(r)return r;
+    }
+  }
+  // σκέτο TIFF (π.χ. αρχεία RAW/TIFF)
+  if((u8[0]===0x49&&u8[1]===0x49)||(u8[0]===0x4D&&u8[1]===0x4D)) return parseTiff(u8,0);
+  return null;
+}
+
+/* Τιμές μετά από ένα κλειδί (CBOR του C2PA ή XMP) */
+function grab(S,key){
+  const out=[];let i=0;
+  while((i=S.indexOf(key,i))>=0&&out.length<6){
+    i+=key.length;let v=null;const c=S.charCodeAt(i);
+    if(c>=0x61&&c<=0x77) v=S.substr(i+1,c-0x60);
+    else if(c===0x78) v=S.substr(i+2,S.charCodeAt(i+1));
+    else if(c===0x22||c===0x3D||c===0x3E||c===0x3A){const m=S.substr(i,200).match(/^["'=:>\s]*([\x20-\x7e]{2,120}?)["'<]/);if(m)v=m[1];}
+    if(v){v=v.trim();if(v.length>1&&/^[\x20-\x7e]+$/.test(v)&&out.indexOf(v)<0)out.push(v);}
+  }
+  return out;
+}
+
+const AI_NAMES=[
+ ['Adobe Firefly',/firefly/i],
+ ['OpenAI (ChatGPT / DALL·E)',/\b(openai|chatgpt|dall-?e ?[23]?|gpt-image|gpt-4o)\b/i],
+ ['OpenAI Sora',/sora\.com|sora\.chatgpt|openai sora/i],
+ ['Midjourney',/midjourney/i],
+ ['Stable Diffusion',/stable[\s_-]?diffusion|\bsdxl\b|automatic1111/i],
+ ['ComfyUI',/comfyui/i],
+ ['NovelAI',/novelai/i],
+ ['InvokeAI',/invokeai/i],
+ ['Google AI (Gemini / Imagen / Veo)',/google gemini|gemini ai|google imagen|imagen [234]\b|nano banana|google veo|made with google ai|edited with google ai/i],
+ ['Microsoft (Designer / Bing)',/bing image creator|microsoft designer|designer\.microsoft/i],
+ ['Leonardo.Ai',/leonardo\.ai/i],
+ ['Ideogram',/ideogram/i],
+ ['FLUX',/\bflux[.-]?1\b|black forest labs/i],
+ ['Runway',/runwayml|runway gen-?[234]/i],
+ ['Kling',/kling ?ai/i],
+ ['Pika',/pika labs|pika\.art/i],
+ ['Luma',/dream machine|lumalabs/i],
+ ['Hailuo / MiniMax',/hailuo/i],
+ ['Meta AI',/imagine with meta|\bmeta ai\b/i],
+ ['Grok (xAI)',/grok imagine|xai grok|aurora by xai/i],
+ ['Suno',/\bsuno\b|suno\.com/i],
+ ['Udio',/udio\.com|made with udio/i],
+ ['ElevenLabs',/elevenlabs/i],
+ ['Synthesia / HeyGen',/synthesia|heygen/i],
+ ['Canva AI',/canva (ai|magic media)/i]
+];
+const DST_AI={trainedAlgorithmicMedia:1,compositeWithTrainedAlgorithmicMedia:1};
+const DST_AIW={compositeSynthetic:1};
+const DST_HU={digitalCapture:1,computationalCapture:1,negativeFilm:1,positiveFilm:1,print:1,digitalArt:1};
+
+async function analyze(file){
+  const parts=await readParts(file);
+  const S=parts.map(latin1).join('\u0000');
+  const sig=[]; const add=(lvl,el,en)=>sig.push({lvl,el,en});
+
+  // 1. Ψηφιακή ταυτότητα C2PA
+  const hasC2PA=S.indexOf('c2pa.claim')>=0||S.indexOf('c2pa.signature')>=0||(S.indexOf('c2pa')>=0&&S.indexOf('jumd')>=0);
+  // 2. Τύποι προέλευσης IPTC (στο C2PA ή στο XMP)
+  const dst=new Set();let m;const re=/digitalsourcetype\/([A-Za-z]+)/gi;
+  while((m=re.exec(S)))dst.add(m[1]);
+  const dAI=[...dst].filter(d=>DST_AI[d]), dAIW=[...dst].filter(d=>DST_AIW[d]), dHU=[...dst].filter(d=>DST_HU[d]);
+
+  if(hasC2PA) add('info','Το αρχείο έχει ψηφιακή ταυτότητα C2PA (Content Credentials).','The file carries a C2PA digital identity (Content Credentials).');
+  if(dAI.length){
+    const comp=dAI.indexOf('compositeWithTrainedAlgorithmicMedia')>=0;
+    add('aiS', comp?'Επίσημη ετικέτα: «περιέχει στοιχεία φτιαγμένα με AI» ('+dAI.join(', ')+').':'Επίσημη ετικέτα: «δημιουργήθηκε με AI» ('+dAI.join(', ')+').',
+               comp?'Official label: “contains elements made with AI” ('+dAI.join(', ')+').':'Official label: “created with AI” ('+dAI.join(', ')+').');
+  }
+  if(dAIW.length) add('aiW','Ετικέτα: «σύνθεση με τεχνητά στοιχεία» ('+dAIW.join(', ')+').','Label: “composite with synthetic elements” ('+dAIW.join(', ')+').');
+  if(dst.has('algorithmicMedia')) add('info','Ετικέτα: «φτιαγμένο αποκλειστικά από πρόγραμμα υπολογιστή» (π.χ. γραφικά ή σχέδιο από μαθηματικό τύπο), όχι από εκπαιδευμένο AI.','Label: “created purely by a computer algorithm” (e.g. graphics from a mathematical formula), not by trained AI.');
+  if(dst.has('algorithmicallyEnhanced')) add('info','Ετικέτα: «βελτιωμένο με αλγόριθμο» (π.χ. αυτόματη βελτίωση κινητού).','Label: “algorithmically enhanced” (e.g. automatic phone enhancement).');
+  if(dHU.length){
+    const lvl=hasC2PA?'huS':'huW';
+    add(lvl,'Ετικέτα προέλευσης από άνθρωπο: '+dHU.join(', ')+(hasC2PA?' (μέσα σε ψηφιακή ταυτότητα).':' (χωρίς ψηφιακή υπογραφή).'),
+            'Human-origin label: '+dHU.join(', ')+(hasC2PA?' (inside a digital identity).':' (without a digital signature).'));
+  }
+  // 3. Προγράμματα που αναφέρονται
+  const tools=[...grab(S,'claim_generator'),...grab(S,'softwareAgent'),...grab(S,'CreatorTool')].filter((v,i,a)=>a.indexOf(v)===i).slice(0,6);
+  if(tools.length) add('info','Προγράμματα που αναφέρονται: '+tools.join(' · '),'Programs mentioned: '+tools.join(' · '));
+
+  // 4. Ρυθμίσεις γεννητριών εικόνας
+  if(/Steps: \d+, Sampler: /.test(S)) add('aiS','Βρέθηκαν οι ρυθμίσεις δημιουργίας του Stable Diffusion (Steps, Sampler…).','Stable Diffusion generation settings were found (Steps, Sampler…).');
+  if(S.indexOf('"class_type"')>=0&&/KSampler|CheckpointLoader/.test(S)) add('aiS','Βρέθηκε η «συνταγή» δημιουργίας του ComfyUI.','A ComfyUI generation workflow was found.');
+  if(/Software\x00NovelAI/.test(S)) add('aiS','Βρέθηκε η υπογραφή του NovelAI.','The NovelAI signature was found.');
+  if(S.indexOf('invokeai_metadata')>=0) add('aiS','Βρέθηκαν οι ρυθμίσεις δημιουργίας του InvokeAI.','InvokeAI generation settings were found.');
+
+  // 5. Ονόματα προγραμμάτων AI (μόνο σε αναγνώσιμα κομμάτια του αρχείου)
+  // (οι ετικέτες ήχου ID3 γράφονται συχνά σε UTF-16 — αφαιρούμε τα μηδενικά από την αρχή και το τέλος του αρχείου)
+  const edges=(S.slice(0,1048576)+'\n'+S.slice(-262144)).replace(/\x00/g,'');
+  const runs=((S.match(/[\x20-\x7e]{6,}/g)||[]).join('\n'))+'\n'+((edges.match(/[\x20-\x7e]{6,}/g)||[]).join('\n'));
+  const names=AI_NAMES.filter(n=>n[1].test(runs)).map(n=>n[0]);
+  if(names.length) add('aiW','Μέσα στο αρχείο αναφέρεται πρόγραμμα AI: '+names.join(', ')+'.','An AI program is named inside the file: '+names.join(', ')+'.');
+  if(/\b(ai[- ]generated|generated (by|with) ai|made with ai|created with ai)\b/i.test(runs)) add('aiW','Το αρχείο γράφει μέσα του ότι φτιάχτηκε με AI.','The file says inside it that it was made with AI.');
+
+  // 6. Στοιχεία κάμερας / συσκευής
+  let ex=null; for(const p of parts){ex=findExif(p);if(ex)break;}
+  if(ex&&(ex.make||ex.model)){
+    let d=[ex.make,ex.model].filter(Boolean).join(' ');
+    if(ex.make&&ex.model&&ex.model.toLowerCase().indexOf(ex.make.toLowerCase())===0) d=ex.model;
+    const shot=ex.exposure||ex.fnumber||ex.iso;
+    add('huW','Στοιχεία κάμερας: '+d+(ex.date?' · λήψη '+ex.date:'')+(shot?' · με ρυθμίσεις λήψης (διάφραγμα, ταχύτητα, ISO).':'.'),
+              'Camera data: '+d+(ex.date?' · taken '+ex.date:'')+(shot?' · with shooting settings (aperture, shutter, ISO).':'.'));
+  }
+  if(ex&&ex.software) add('info','Πρόγραμμα που έγραψε το αρχείο: '+ex.software,'Program that wrote the file: '+ex.software);
+  if(S.indexOf('com.apple.quicktime.make')>=0) add('huW','Το βίντεο γράφει ότι τραβήχτηκε με συσκευή Apple (iPhone/iPad).','The video states it was recorded with an Apple device (iPhone/iPad).');
+  if(S.indexOf('com.android.version')>=0) add('huW','Το βίντεο γράφει ότι τραβήχτηκε με κινητό Android.','The video states it was recorded with an Android phone.');
+
+  const hasXMP=S.indexOf('<x:xmpmeta')>=0||S.indexOf('x:xmpmeta')>=0;
+  if(!hasC2PA&&!ex&&!hasXMP&&!dst.size&&!sig.some(s=>s.lvl!=='info'))
+    add('info','Το αρχείο δεν έχει σχεδόν καμία πληροφορία προέλευσης. Συνήθως αυτό σημαίνει ότι πέρασε από κοινωνικό δίκτυο, εφαρμογή μηνυμάτων ή στιγμιότυπο οθόνης.',
+               'The file has almost no origin information. Usually this means it went through a social network, a messaging app or a screenshot.');
+
+  const has=l=>sig.some(s=>s.lvl===l);
+  const verdict=has('aiS')?'ai':has('aiW')?'maybeai':has('huS')?'human':has('huW')?'camera':'unknown';
+  const order={aiS:0,aiW:1,huS:2,huW:3,info:4};
+  sig.sort((a,b)=>order[a.lvl]-order[b.lvl]);
+  return {verdict,sig};
+}
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function renderFile(st){
+  const out=document.getElementById('out');
+  const f=st.file, kind=f.type.split('/')[0]||'';
+  let h='<div class="card">';
+  if(st.url){
+    if(kind==='image') h+='<div class="preview"><img src="'+st.url+'" alt=""></div>';
+    else if(kind==='video') h+='<div class="preview"><video src="'+st.url+'" controls playsinline></video></div>';
+    else if(kind==='audio') h+='<div class="preview"><audio src="'+st.url+'" controls></audio></div>';
+  }
+  h+='<div class="fname">'+esc(f.name)+' · '+(f.size<1048576?Math.max(1,Math.round(f.size/1024))+' KB':(f.size/1048576).toFixed(1)+' MB')+'</div>';
+  if(!st.res){h+='<div class="spinner">'+t('reading')+'</div></div>';out.innerHTML=h;return;}
+  const v=t('v_'+st.res.verdict);
+  h+='<div class="verdict v-'+st.res.verdict+'"><div class="em">'+v[0]+'</div><h2>'+v[1]+'</h2><p>'+v[2]+'</p></div>';
+  h+='<h3>'+t('found')+'</h3>';
+  const allSig=(st.extra||[]).concat(st.res.sig);
+  if(allSig.length){h+='<ul class="sig">';allSig.forEach(s=>h+='<li class="'+s.lvl+'">'+esc(s[lang])+'</li>');h+='</ul>';}
+  else h+='<p>'+t('nothingFound')+'</p>';
+  h+='<h3>'+t('next')+'</h3><div class="links">';
+  h+='<a href="https://contentcredentials.org/verify" target="_blank" rel="noopener">'+t('l_cc')+'</a>';
+  h+='<a href="https://deepmind.google/models/synthid/" target="_blank" rel="noopener">'+t('l_synth')+'</a>';
+  if(kind==='image') h+='<a href="https://lens.google.com/" target="_blank" rel="noopener">'+t('l_lens')+'</a>';
+  if(kind==='audio') h+='<a href="https://www.deezer.com/explore/ai-music-detector/" target="_blank" rel="noopener">'+t('l_deezer')+'</a>';
+  h+='</div></div>';
+  out.innerHTML=h;
+}
+
+async function handleFile(f,extra){
+  if(!f)return;
+  if(lastFile&&lastFile.url) URL.revokeObjectURL(lastFile.url);
+  const st={file:f,url:null,res:null,extra:extra||[]};
+  lastMode='file';
+  try{st.url=URL.createObjectURL(f);}catch(e){}
+  lastFile=st; renderFile(st);
+  document.getElementById('out').scrollIntoView({behavior:'smooth',block:'start'});
+  try{ st.res=await analyze(f); }
+  catch(e){ st.res={verdict:'unknown',sig:[{lvl:'info',el:'Δεν μπόρεσα να διαβάσω το αρχείο ('+e.message+').',en:'Could not read the file ('+e.message+').'}]}; }
+  if(lastFile===st) renderFile(st);
+}
+document.getElementById('fileIn').addEventListener('change',e=>{handleFile(e.target.files[0]);e.target.value='';});
+const drop=document.getElementById('drop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];handleFile(f);});
+
+/* ============ ΚΕΙΜΕΝΟ ============ */
+const TXT_STRONG=[
+ /as an ai language model/i,/as an ai developed by/i,/i'?m an ai language model/i,/as a large language model/i,/regenerate response/i,
+ /as of my (last )?knowledge (update|cutoff)/i,/oaicite/i,/contentReference\[/i,/turn\d+search\d+/i,/||/,
+ /ως (ένα )?(γλωσσικό )?μοντέλο τεχνητής νοημοσύνης/i,/ως γλωσσικό μοντέλο/i,/είμαι (ένα )?μοντέλο τεχνητής νοημοσύνης/i,/ως τεχνητή νοημοσύνη,? δεν/i
+];
+const TXT_WEAK=[
+ /\b(certainly|sure|absolutely)! here('s| is)/i,/i hope this helps/i,/let me know if you('d| would)? (like|want|need)/i,/here'?s a (revised|polished|refined|shorter) version/i,
+ /would you like me to/i,/feel free to (ask|reach)/i,/great question!/i,/in conclusion,/i,/delve into/i,
+ /ελπίζω να (σας |σε )?(βοηθ|φαν)/i,/αν θέλ(ετε|εις),? μπορώ να/i,/θέλ(ετε|εις) να (σας|σου) (φτιάξω|γράψω|ετοιμάσω|κάνω)/i,/ορίστε (μια|ένα|η|το) (αναθεωρημένη|βελτιωμένη|σύντομη)/i,
+ /εξαιρετική ερώτηση!/i,/πείτε μου αν (θέλετε|χρειάζεστε)/i,/πες μου αν (θέλεις|χρειάζεσαι)/i
+];
+function analyzeText(s){
+  const sig=[];
+  const fs=TXT_STRONG.filter(r=>r.test(s)).map(r=>(s.match(r)||[''])[0]);
+  const fw=TXT_WEAK.filter(r=>r.test(s)).map(r=>(s.match(r)||[''])[0]);
+  fs.forEach(x=>sig.push({lvl:'aiS',el:'Ξεχασμένο σημάδι από συνομιλία AI: «'+x.trim()+'»',en:'Forgotten mark from an AI chat: “'+x.trim()+'”'}));
+  fw.forEach(x=>sig.push({lvl:'aiW',el:'Φράση που αφήνουν συχνά τα AI: «'+x.trim()+'»',en:'Phrase often left by AI: “'+x.trim()+'”'}));
+  const zw=(s.match(/[​‌‍⁠﻿]/g)||[]).length;
+  if(zw) sig.push({lvl:'aiW',el:'Βρέθηκαν '+zw+' αόρατοι χαρακτήρες. Μερικά AI τους αφήνουν, αλλά και ορισμένα άλλα προγράμματα.',en:zw+' invisible characters were found. Some AIs leave them, but so do some other programs.'});
+  const md=(s.match(/\*\*[^*\n]{2,60}\*\*|^#{1,4} \S/gm)||[]).length;
+  if(md>=2) sig.push({lvl:'aiW',el:'Βρέθηκαν σύμβολα μορφοποίησης (** ή #) που μένουν όταν αντιγράφεις από συνομιλία AI.',en:'Formatting symbols (** or #) were found, which remain when copying from an AI chat.'});
+  const v=fs.length?'ai':sig.length?'maybe':'none';
+  return {verdict:v,sig};
+}
+function renderText(r){
+  const v=t('tv_'+r.verdict), cls={ai:'v-ai',maybe:'v-maybeai',none:'v-unknown'}[r.verdict];
+  let h='<div class="card"><div class="verdict '+cls+'"><div class="em">'+v[0]+'</div><h2>'+v[1]+'</h2><p>'+v[2]+'</p></div>';
+  if(r.sig.length){h+='<h3>'+t('foundText')+'</h3><ul class="sig">';r.sig.forEach(s=>h+='<li class="'+s.lvl+'">'+esc(s[lang])+'</li>');h+='</ul>';}
+  h+='<div class="note">'+t('textNote')+'</div></div>';
+  document.getElementById('out').innerHTML=h;
+}
+let lastMode=null,lastMsg=null;
+function showMsg(m){lastMode='msg';lastMsg=m;renderMsg();}
+function renderMsg(){
+  const m=lastMsg;let h='<div class="card">';
+  if(m.social){h+='<div class="verdict v-unknown"><div class="em">🚫</div><h2>'+t('socialTitle')+'</h2><p>'+t('socialBody')+'</p></div><div class="links"><a href="https://lens.google.com/" target="_blank" rel="noopener">'+t('l_lens')+'</a></div>';}
+  else if(m.loading) h+='<div class="spinner">'+t('linkLoading')+'</div>';
+  else h+='<div class="msg">'+t(m.key)+'</div>';
+  document.getElementById('out').innerHTML=h+'</div>';
+}
+function rerender(){
+  if(lastMode==='file'&&lastFile) renderFile(lastFile);
+  else if(lastMode==='text'&&lastText) renderText(lastText);
+  else if(lastMode==='msg'&&lastMsg) renderMsg();
+}
+function scrollOut(){document.getElementById('out').scrollIntoView({behavior:'smooth',block:'start'});}
+
+/* ============ ΣΥΝΔΕΣΜΟΙ ============ */
+const SOCIAL=/(^|\.)(facebook\.com|fb\.com|fb\.watch|instagram\.com|tiktok\.com|x\.com|twitter\.com|threads\.net|threads\.com|youtube\.com|youtu\.be|viber\.com|whatsapp\.com|wa\.me|messenger\.com|snapchat\.com|pinterest\.com|pin\.it)$/i;
+const MEDIA_RE=/^(image|video|audio)\//;
+async function fetchMedia(url,depth){
+  depth=depth||0;
+  try{
+    const r=await fetch(url,{mode:'cors',credentials:'omit'});
+    const ct=(r.headers.get('content-type')||'').toLowerCase();
+    if(r.ok&&MEDIA_RE.test(ct)) return {blob:await r.blob(),url:url,ct:ct};
+  }catch(e){}
+  let r;
+  try{ r=await fetch('/api/fetch?u='+encodeURIComponent(url),{credentials:'omit'}); }catch(e){ throw 'noproxy'; }
+  const ct=(r.headers.get('content-type')||'').toLowerCase();
+  if(ct.indexOf('application/json')>=0){
+    let d; try{d=await r.json();}catch(e){throw 'noproxy';}
+    if(d.page){
+      if(d.media&&depth<2){const res=await fetchMedia(d.media,depth+1);res.fromPage=true;return res;}
+      throw 'nomedia';
+    }
+    throw ({bad_url:'bad',blocked:'bad',unreachable:'status',status:'status',too_big:'too_big',type:'type'})[d.error]||'status';
+  }
+  if(!r.ok||!(MEDIA_RE.test(ct)||ct.indexOf('octet-stream')>=0)) throw 'noproxy';
+  return {blob:await r.blob(),url:r.headers.get('x-final-url')||url,ct:ct};
+}
+async function checkLink(raw){
+  let u; try{u=new URL(raw);}catch(e){showMsg({key:'e_bad'});return;}
+  if(!/^https?:$/.test(u.protocol)){showMsg({key:'e_bad'});return;}
+  if(SOCIAL.test(u.hostname)){showMsg({social:true});scrollOut();return;}
+  showMsg({loading:true});scrollOut();
+  try{
+    const res=await fetchMedia(u.toString());
+    let name=decodeURIComponent((new URL(res.url).pathname.split('/').pop()||'').slice(0,80))||u.hostname;
+    let type=res.blob.type||res.ct.split(';')[0];
+    if(!MEDIA_RE.test(type)) type=/\.(mp4|mov|webm)$/i.test(name)?'video/mp4':/\.(mp3|wav|m4a|ogg|flac)$/i.test(name)?'audio/mpeg':'image/jpeg';
+    const f=new File([res.blob],name,{type:type});
+    const extra=[{lvl:'info',el:t2('el','fromLink')+u.hostname+(res.fromPage?' — '+t2('el','fromPage'):''),en:t2('en','fromLink')+u.hostname+(res.fromPage?' — '+t2('en','fromPage'):'')}];
+    handleFile(f,extra);
+  }catch(e){ showMsg({key:'e_'+(typeof e==='string'?e:'status')}); }
+}
+function t2(l,k){return T[l][k];}
+
+/* ============ ΕΝΑ ΚΟΥΤΙ ΓΙΑ ΟΛΑ ============ */
+function handleAnyText(s){
+  s=(s||'').trim(); if(!s){showMsg({key:'textEmpty'});return;}
+  const m=s.match(/^(https?:\/\/\S+)$/i) || (s.length<600&&s.split(/\s+/).length<=12&&s.match(/(https?:\/\/[^\s"'<>]+)/i));
+  if(m){checkLink(m[1]);return;}
+  lastText=analyzeText(s); lastMode='text'; renderText(lastText); scrollOut();
+}
+document.getElementById('anyBtn').onclick=()=>handleAnyText(document.getElementById('anyIn').value);
+document.getElementById('anyIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();handleAnyText(e.target.value);}});
+
+/* ============ ΕΠΙΚΟΛΛΗΣΗ ============ */
+function pastedFile(blob){
+  const ext=(blob.type.split('/')[1]||'png').split(';')[0];
+  return new File([blob],(lang==='el'?'επικόλληση':'pasted')+'.'+ext,{type:blob.type});
+}
+const PASTED=()=>[{lvl:'info',el:T.el.pastedImg,en:T.en.pastedImg}];
+document.getElementById('pasteBtn').onclick=async()=>{
+  try{
+    if(navigator.clipboard&&navigator.clipboard.read){
+      const items=await navigator.clipboard.read();
+      for(const it of items){
+        const im=it.types.find(x=>MEDIA_RE.test(x));
+        if(im){handleFile(pastedFile(await it.getType(im)),PASTED());return;}
+      }
+      for(const it of items){
+        if(it.types.indexOf('text/plain')>=0){const s=await (await it.getType('text/plain')).text();if(s.trim()){document.getElementById('anyIn').value=s.trim().slice(0,200);handleAnyText(s);return;}}
+      }
+    } else if(navigator.clipboard&&navigator.clipboard.readText){
+      const s=await navigator.clipboard.readText(); if(s.trim()){document.getElementById('anyIn').value=s.trim().slice(0,200);handleAnyText(s);return;}
+    }
+  }catch(e){}
+  showMsg({key:'pasteFallback'});
+  const inp=document.getElementById('anyIn'); inp.focus(); inp.scrollIntoView({behavior:'smooth',block:'center'});
+};
+document.addEventListener('paste',e=>{
+  const cd=e.clipboardData; if(!cd)return;
+  for(const it of cd.items||[]){ if(it.kind==='file'&&MEDIA_RE.test(it.type)){const f=it.getAsFile(); if(f){e.preventDefault();handleFile(f.name&&f.name!=='image.png'?f:pastedFile(f),PASTED());return;}} }
+  const s=cd.getData('text/plain');
+  if(s&&document.activeElement!==document.getElementById('anyIn')){e.preventDefault();document.getElementById('anyIn').value=s.trim().slice(0,200);handleAnyText(s);}
+  else if(s){setTimeout(()=>handleAnyText(s),0);}
+});
+
+/* ============ ΚΟΙΝΟΠΟΙΗΣΗ (Android) ΚΑΙ ΣΥΝΤΟΜΕΥΣΕΙΣ (iPhone) ============ */
+(function(){
+  try{
+    const q=new URLSearchParams(location.search);
+    const v=q.get('url')||q.get('text')||q.get('title');
+    if(v){document.getElementById('anyIn').value=v.slice(0,200);setTimeout(()=>handleAnyText(v),50);}
+  }catch(e){}
+})();
+
+/* ============ ΣΥΜΒΟΥΛΗ ΕΓΚΑΤΑΣΤΑΣΗΣ ============ */
+(function(){
+  const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  let hidden=false; try{hidden=localStorage.getItem('aai_install_x')==='1';}catch(e){}
+  if(!standalone&&!hidden&&location.protocol.indexOf('http')===0) document.getElementById('install').style.display='block';
+  document.getElementById('installX').onclick=()=>{document.getElementById('install').style.display='none';try{localStorage.setItem('aai_install_x','1')}catch(e){}};
+})();
+
+applyLang();
+</script>
+</body>
+</html>
