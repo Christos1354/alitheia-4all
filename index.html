@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Αλήθεια ή AI">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🔍</text></svg>">
-<!-- Αλήθεια ή AI; — Έκδοση 2 · 28-11-2026 — Christos S Magides — Με την επιφύλαξη παντός δικαιώματος -->
+<!-- Αλήθεια ή AI; — Έκδοση 3 · 12-12-2026 — Christos S Magides — Με την επιφύλαξη παντός δικαιώματος -->
 <style>
 :root{
   --violet:#5b2bd6; --violet2:#8a3ffc; --pink:#e0469b;
@@ -93,6 +93,25 @@ footer a{color:var(--violet);text-decoration:none}
 .install button{position:absolute;right:8px;top:6px;background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--soft)}
 .msg{background:#fff;border-radius:16px;padding:14px;border:3px solid #d9cdfa}
 .priv{font-size:.95rem;color:var(--hu);font-weight:600;margin-bottom:8px}
+/* Έκδοση 3: δύο βήματα (πηγή + μάτι) */
+.step{border:3px solid #d9cdfa;border-radius:20px;padding:16px;margin:0 0 16px;background:#fbf9ff}
+.step h3{margin-top:0;font-size:1.3rem}
+.step p{margin:0 0 10px}
+.big{display:block;width:100%;border:0;border-radius:18px;padding:18px 12px;font-size:1.25rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#1c7ed6,#5b2bd6);cursor:pointer;margin:8px 0;box-shadow:0 6px 16px rgba(40,60,160,.25);font-family:inherit}
+.big.alt{background:linear-gradient(135deg,#2b8a3e,#1c7ed6)}
+.big:active{transform:scale(.98)}
+.q{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;border:2px solid #ece6fb}
+.qt{font-size:1.02rem;margin-bottom:8px}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.qa button{border:3px solid #d9cdfa;background:#fff;border-radius:12px;padding:12px 4px;font-size:.88rem;font-weight:700;cursor:pointer;color:var(--ink);font-family:inherit}
+.qa button.y.sel{background:var(--aibg);border-color:var(--ai);color:var(--ai)}
+.qa button.n.sel{background:var(--hubg);border-color:var(--hu);color:var(--hu)}
+.qa button.d.sel{background:var(--unkbg);border-color:var(--unk);color:var(--unk)}
+.thumb{display:block;text-align:center;margin-bottom:6px}
+.thumb img{max-width:100%;max-height:260px;border-radius:12px}
+.center{text-align:center}
+.again{display:block;margin:10px auto 0;background:#fff;border:3px solid var(--violet);color:var(--violet);border-radius:14px;padding:10px 18px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+.warn{background:var(--aibg);border:3px solid var(--ai);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:1rem}
 </style>
 </head>
 <body>
@@ -180,14 +199,79 @@ el:{
  v_maybeai:["🟠","Πιθανόν φτιαγμένο ή πειραγμένο με AI","Βρέθηκαν ενδείξεις, όχι όμως επίσημη ετικέτα. Δες παρακάτω τι ακριβώς βρέθηκε."],
  v_human:["✅","Έχει ψηφιακή ταυτότητα αληθινής λήψης","Βρέθηκε ψηφιακή ταυτότητα (C2PA) που δηλώνει λήψη από κάμερα ή κινητό, χωρίς κανένα σημάδι AI. Για πλήρη έλεγχο της υπογραφής πάτα την «Επαλήθευση ψηφιακής ταυτότητας» παρακάτω."],
  v_camera:["🟡","Έχει στοιχεία κάμερας, αλλά δεν είναι απόδειξη","Το αρχείο γράφει από ποια κάμερα ή ποιο κινητό προέρχεται. Είναι καλό σημάδι, όμως αυτά τα στοιχεία αλλάζουν εύκολα."],
- v_unknown:["❔","Χωρίς απόδειξη: δεν μπορώ να ξέρω","Δεν βρέθηκε ούτε απόδειξη ανθρώπου ούτε σημάδι AI. Αυτό ΔΕΝ σημαίνει ότι είναι αληθινό ούτε ότι είναι ψεύτικο. Κάνε τους ελέγχους παρακάτω και ρώτα: ποια είναι η πηγή;"],
+ v_unknown:["❔","Το αρχείο δεν έχει υπογραφή: πάμε στα δύο βήματα","Αυτό είναι το πιο συνηθισμένο, γιατί τα κοινωνικά δίκτυα, τα μηνύματα και τα στιγμιότυπα οθόνης σβήνουν τις υπογραφές. Δεν σημαίνει ούτε ότι είναι αληθινό ούτε ότι είναι ψεύτικο. Κάνε τα δύο βήματα παρακάτω: θέλουν ένα-δύο λεπτά."],
+ nowTitle:"🧭 Τι κάνουμε τώρα: δύο απλά βήματα",
+ s1Title:"① Βρες την πηγή",
+ s1Img:"Ψάξε αν η ίδια εικόνα υπάρχει αλλού στο διαδίκτυο. Αν βρεις την αρχική πηγή (έναν φωτογράφο, μια εφημερίδα, έναν επίσημο λογαριασμό), έχεις την καλύτερη απάντηση που υπάρχει.",
+ s1Share:"📤 Στείλε την εικόνα στο Google",
+ s1ShareHint:"Στο παράθυρο που ανοίγει διάλεξε «Google» (χρειάζεται η εφαρμογή Google στο κινητό).",
+ s1Manual:"Ή άνοιξε μία από αυτές τις σελίδες, πάτα το εικονίδιο της κάμερας (ή «Upload») και διάλεξε την ίδια φωτογραφία:",
+ s1Url:"Πάτα ένα κουμπί και θα ψάξει αμέσως πού αλλού υπάρχει αυτή η εικόνα:",
+ s1Video:"Πάτα ▶, σταμάτησε το βίντεο σε ένα καθαρό σημείο (π.χ. σε ένα πρόσωπο) και πάτα το κουμπί. Θα κρατήσω εκείνο το καρέ ως φωτογραφία, για να το ψάξεις και να το κοιτάξεις.",
+ s1Frame:"📸 Κράτα αυτό το καρέ",
+ s1FrameWait:"👉 Πάτα πρώτα ▶ στο βίντεο, σταμάτησέ το στο σημείο που θέλεις, και ξαναπάτα το κουμπί.",
+ frameFrom:"Καρέ από το βίντεο: ",
+ s1Audio:"Ψάξε το όνομα του τραγουδιού και του καλλιτέχνη. Έχει αληθινές συναυλίες, συνεντεύξεις, φωτογραφίες; Για τραγούδια σε λίστες υπάρχει και ο ανιχνευτής της Deezer:",
+ s1Text:"Ψάξε αν το ίδιο κείμενο υπάρχει αλλού. Πάτα το κουμπί και θα ψάξω στο Google αυτή την πρόταση του κειμένου:",
+ s1TextBtn:"🔎 Ψάξε την πρόταση στο Google",
+ s1Privacy:"🔒 Η εικόνα πηγαίνει σε άλλη υπηρεσία μόνο αν το πατήσεις εσύ.",
+ s2Title:"② Κοίτα κι εσύ",
+ s2Intro:"Θα σου κάνω λίγες απλές ερωτήσεις. Κοίτα προσεκτικά, κάνε και ζουμ, και απάντησε. Στο τέλος θα σου πω τι δείχνουν οι απαντήσεις σου.",
+ s2Start:"👁️ Ξεκίνα τις ερωτήσεις",
+ zoomHint:"Πάτα την εικόνα για να τη δεις μεγάλη.",
+ yes:"Ναι, το βλέπω", no:"Όχι", dk:"Δεν ξέρω",
+ qLeft:"Απομένουν {n} ερωτήσεις.",
+ r0:["🟢","Δεν είδες κανένα σημάδι AI","Καλό σημάδι, όχι όμως απόδειξη: τα νεότερα AI φτιάχνουν σχεδόν τέλεια αποτελέσματα. Αν το θέμα είναι σοβαρό (χρήματα, υγεία, ειδήσεις), βρες οπωσδήποτε την πηγή."],
+ r1:["🟠","Είδες λίγα σημάδια","Μπορεί να είναι AI, μπορεί και όχι: και ό,τι είναι αληθινό έχει καμιά φορά παράξενα σημεία. Βρες την πηγή πριν το πιστέψεις ή το μοιραστείς."],
+ r2:["🔴","Είδες πολλά σημάδια AI","Πιθανότατα φτιάχτηκε ή πειράχτηκε με τεχνητή νοημοσύνη. Μην το μοιραστείς ως αληθινό, εκτός αν βρεις αξιόπιστη πηγή που το επιβεβαιώνει."],
+ rYes:"Τα σημάδια που είδες:",
+ rDk:"Απάντησες πολλές φορές «Δεν ξέρω». Δοκίμασε να μεγεθύνεις την εικόνα ή να τη δεις σε μεγαλύτερη οθόνη.",
+ again:"↺ Από την αρχή",
+ scamWarn:"⚠️ <b>Προσοχή:</b> κλείσε και πάρε εσύ τον ίδιο στο γνωστό του τηλέφωνο. Οι απατεώνες αντιγράφουν φωνές με AI από λίγα δευτερόλεπτα ήχου.",
+ moreTitle:"📚 Περισσότεροι έλεγχοι (ανοίγουν σε νέα σελίδα)",
+ q_image:[
+  "✋ <b>Χέρια και δάχτυλα:</b> βλέπεις λάθος αριθμό δαχτύλων ή δάχτυλα ενωμένα και στραβά;",
+  "🔤 <b>Γράμματα:</b> υπάρχουν πινακίδες, ετικέτες ή λέξεις που δεν διαβάζονται ή δεν βγάζουν νόημα;",
+  "🙂 <b>Πρόσωπο και δέρμα:</b> είναι υπερβολικά λείο, γυαλιστερό, «σαν πλαστικό»;",
+  "👀 <b>Μάτια, δόντια, αυτιά, γυαλιά, σκουλαρίκια:</b> είναι ασύμμετρα ή παράξενα;",
+  "💡 <b>Φως και σκιές:</b> πέφτουν από διαφορετικές μεριές ή λείπουν εκεί που θα έπρεπε;",
+  "🌫️ <b>Φόντο:</b> «λιώνει», είναι παράξενα θολό ή ενώνονται αντικείμενα μεταξύ τους;",
+  "🔍 <b>Με ζουμ:</b> οι μικρές λεπτομέρειες (μαλλιά, κοσμήματα, φύλλα, σχέδια) γίνονται μπερδεμένες;",
+  "✨ <b>Συνολικά:</b> μοιάζει «υπερβολικά τέλειο», με έντονα χρώματα, σαν διαφήμιση ή ζωγραφιά;",
+  "🧭 <b>Πηγή:</b> είναι άγνωστο ποιος το έφτιαξε ή ποιος το δημοσίευσε πρώτος;"],
+ q_video:[
+  "🙂 <b>Πρόσωπα:</b> αλλάζουν ελαφρά από στιγμή σε στιγμή;",
+  "👄 <b>Χείλη:</b> δεν ταιριάζουν ακριβώς με τη φωνή;",
+  "👁️ <b>Μάτια:</b> ανοιγοκλείνουν παράξενα ή καθόλου;",
+  "🌀 <b>Αντικείμενα ή άνθρωποι:</b> εμφανίζονται, εξαφανίζονται ή αλλάζουν σχήμα;",
+  "🏃 <b>Κινήσεις:</b> δεν υπακούουν στη φυσική (βάρος, νερό, φωτιά, μαλλιά στον αέρα);",
+  "✋ <b>Χέρια και γράμματα:</b> αλλάζουν ή δεν βγάζουν νόημα;",
+  "⏱️ <b>Διάρκεια:</b> είναι πολύ σύντομο (λίγα δευτερόλεπτα), με «κινηματογραφική» εικόνα;",
+  "🔲 <b>Γωνίες:</b> υπάρχει θολό ή κομμένο σημείο, σαν να σβήστηκε κάποιο σήμα;",
+  "🧭 <b>Πηγή:</b> είναι άγνωστο ποιος το έφτιαξε ή ποιος το δημοσίευσε πρώτος;"],
+ q_audio:[
+  "🌬️ <b>Ανάσες:</b> η φωνή τραγουδά ή μιλά χωρίς να παίρνει ποτέ ανάσα;",
+  "🔊 <b>Ήχος:</b> ακούγεται «μεταλλικός» ή τρεμάμενος στις ψηλές νότες ή στα «σ»;",
+  "📝 <b>Στίχοι:</b> είναι γενικόλογοι και επαναλαμβάνονται χωρίς νόημα;",
+  "🎸 <b>Όργανα:</b> «θολώνουν» μεταξύ τους, χωρίς καθαρή αρχή και τέλος;",
+  "🎤 <b>Καλλιτέχνης:</b> έχει πολλά τραγούδια αλλά καθόλου συναυλίες, συνεντεύξεις ή φωτογραφίες;",
+  "⚠️ <b>Τηλεφώνημα ή μήνυμα:</b> η φωνή ενός γνωστού σου ζητά χρήματα ή βιασύνη;",
+  "🧭 <b>Πηγή:</b> είναι άγνωστο ποιος το έφτιαξε ή ποιος το δημοσίευσε πρώτος;"],
+ q_text:[
+  "🌫️ <b>Γενικά λόγια:</b> λέει «σωστά» πράγματα, αλλά χωρίς προσωπικές λεπτομέρειες, ονόματα ή ημερομηνίες;",
+  "📋 <b>Μορφή:</b> έχει πολλές λίστες, έντονα γράμματα και επικεφαλίδες;",
+  "🤖 <b>Ύφος:</b> τέλεια ορθογραφία αλλά «άψυχο» ύφος, με προτάσεις όλες ίδιες σε μήκος;",
+  "🔚 <b>Κλείσιμο:</b> τελειώνει με «Συμπερασματικά…», «Συνοψίζοντας…» ή παρόμοιο;",
+  "⚖️ <b>Γνώμη:</b> είναι υπερβολικά ουδέτερο ή υπερβολικά επαινετικό, χωρίς δική του θέση;",
+  "🔎 <b>Στοιχεία:</b> αναφέρει αριθμούς, μελέτες ή πηγές που δεν βρίσκεις πουθενά όταν τις ψάχνεις;",
+  "🧭 <b>Πηγή:</b> είναι άγνωστο ποιος το έγραψε;"],
  textTitle:"Επικόλλησε εδώ το κείμενο που θέλεις να ελέγξεις",
  textBtn:"Έλεγξε το κείμενο",
  textNote:"⚠️ Εδώ δεν «μαντεύουμε» από το ύφος. Οι επιστημονικές μελέτες δείχνουν ότι τα προγράμματα που το κάνουν κατηγορούν συχνά αθώους ανθρώπους. Ψάχνουμε μόνο <b>ίχνη</b> που αφήνει η αντιγραφή από μια συνομιλία με AI. Η αναγνώριση του «γραφικού χαρακτήρα» κάθε AI έρχεται σε επόμενη έκδοση.",
  textEmpty:"Γράψε ή επικόλλησε πρώτα ένα κείμενο.",
  tv_ai:["🤖","Βρέθηκαν ίχνη από συνομιλία με AI","Το κείμενο περιέχει φράσεις ή σημάδια που αφήνει σχεδόν πάντα η αντιγραφή απευθείας από ένα πρόγραμμα AI."],
  tv_maybe:["🟠","Βρέθηκαν φράσεις που αφήνουν συχνά τα AI","Δεν είναι απόδειξη: και άνθρωποι γράφουν έτσι. Είναι όμως λόγος να ρωτήσεις από πού προέρχεται το κείμενο."],
- tv_none:["❔","Δεν βρέθηκε κανένα ίχνος","Αυτό ΔΕΝ αποδεικνύει ότι το έγραψε άνθρωπος. Σημαίνει μόνο ότι δεν υπάρχουν ξεχασμένα σημάδια αντιγραφής."],
+ tv_none:["❔","Δεν βρέθηκε κανένα ίχνος","Αυτό ΔΕΝ αποδεικνύει ότι το έγραψε άνθρωπος. Σημαίνει μόνο ότι δεν υπάρχουν ξεχασμένα σημάδια αντιγραφής. Κάνε τα δύο βήματα παρακάτω."],
  tipsBody:`<h3>📷 Φωτογραφίες</h3><ul>
 <li>Κοίτα <b>χέρια, δάχτυλα, αυτιά, δόντια</b>: λάθος αριθμός ή παράξενα σχήματα.</li>
 <li><b>Γράμματα και πινακίδες</b> στο φόντο: συχνά είναι ακατάληπτα.</li>
@@ -220,11 +304,12 @@ el:{
 <h3>🔒 Ιδιωτικότητα</h3>
 <p>Όλος ο έλεγχος γίνεται <b>μέσα στη δική σου συσκευή</b>. Τίποτα δεν ανεβαίνει πουθενά. Η εφαρμογή δουλεύει ακόμη και χωρίς διαδίκτυο.</p>
 <h3>⚖️ Τι δεν μπορεί να κάνει (ακόμη)</h3>
-<ul><li>Τα κοινωνικά δίκτυα και τα στιγμιότυπα οθόνης σβήνουν συχνά τις ετικέτες. Τότε η απάντηση είναι «δεν μπορώ να ξέρω».</li>
+<ul><li>Τα κοινωνικά δίκτυα και τα στιγμιότυπα οθόνης σβήνουν συχνά τις ετικέτες. Τότε η εφαρμογή σε βοηθά με δύο βήματα: να βρεις την πηγή και να κοιτάξεις τα σημάδια με τα δικά σου μάτια.</li>
 <li>Το αόρατο σημάδι SynthID διαβάζεται μόνο από την υπηρεσία της Google, γι' αυτό σε στέλνουμε εκεί.</li>
 <li>Εδώ ελέγχεται η ύπαρξη της υπογραφής C2PA, όχι η κρυπτογραφική της εγκυρότητα. Για πλήρη επαλήθευση υπάρχει ο σύνδεσμος «Content Credentials».</li></ul>
 <h3>🛤️ Επόμενα στάδια</h3>
-<ul><li>Ανιχνευτής μουσικής AI μέσα στην εφαρμογή.</li>
+<ul><li>Αυτόματος έλεγχος της ίδιας της εικόνας από εκπαιδευμένο ανιχνευτή, που θα δίνει πιθανότητα και όχι βεβαιότητα.</li>
+<li>Ανιχνευτής μουσικής AI μέσα στην εφαρμογή.</li>
 <li>Αναγνώριση του «γραφικού χαρακτήρα» κάθε AI στα ελληνικά, ένα πεδίο που δεν έχει μελετηθεί σχεδόν καθόλου.</li></ul>
 <h3>📚 Πηγές της έρευνάς μας</h3>
 <ul class="src">
@@ -235,7 +320,7 @@ el:{
 <li><a href="https://www.digitaltrends.com/computing/research-shows-you-must-not-put-too-much-faith-in-ai-text-detectors/" target="_blank" rel="noopener">Πανεπιστήμιο Φλόριντας (2026): οι ανιχνευτές κειμένου κάνουν πολλά λάθη</a></li>
 <li><a href="https://c2pa.org/" target="_blank" rel="noopener">C2PA: το ανοιχτό πρότυπο ψηφιακής ταυτότητας</a></li></ul>`,
  privacy:"🔒 Τα αρχεία σου δεν φεύγουν ποτέ από τη συσκευή σου.",
- writeMe:"Γράψε μου", mailBody:"Γεια σας κ. Χρίστο,", version:"Έκδοση 2 · 28-11-2026"
+ writeMe:"Γράψε μου", mailBody:"Γεια σας κ. Χρίστο,", version:"Έκδοση 3 · 12-12-2026"
 },
 en:{
  title:"Real or AI?",
@@ -277,14 +362,79 @@ en:{
  v_maybeai:["🟠","Probably made or altered with AI","Signs were found, but not an official label. See below exactly what was found."],
  v_human:["✅","It carries a digital identity of a real capture","A digital identity (C2PA) declaring capture by a camera or phone was found, with no sign of AI. To fully check the signature, tap “Verify Content Credentials” below."],
  v_camera:["🟡","It has camera data, but that is not proof","The file states which camera or phone it came from. That is a good sign, but this data is easy to change."],
- v_unknown:["❔","No proof: I cannot know","Neither proof of a human nor a sign of AI was found. This does NOT mean it is real, nor that it is fake. Try the checks below and ask: what is the source?"],
+ v_unknown:["❔","The file has no signature: let's take the two steps","This is the most common case, because social networks, messaging apps and screenshots erase signatures. It means neither that it is real nor that it is fake. Take the two steps below: they need a minute or two."],
+ nowTitle:"🧭 What now: two simple steps",
+ s1Title:"① Find the source",
+ s1Img:"Search whether the same image exists elsewhere online. If you find the original source (a photographer, a newspaper, an official account), you have the best answer there is.",
+ s1Share:"📤 Send the image to Google",
+ s1ShareHint:"In the window that opens, choose “Google” (the Google app must be on your phone).",
+ s1Manual:"Or open one of these pages, tap the camera icon (or “Upload”) and choose the same photo:",
+ s1Url:"Tap a button and it will search right away where else this image exists:",
+ s1Video:"Tap ▶, pause the video at a clear moment (e.g. on a face) and tap the button. I will keep that frame as a photo, so you can search it and look at it.",
+ s1Frame:"📸 Keep this frame",
+ s1FrameWait:"👉 First tap ▶ on the video, pause it where you want, and tap the button again.",
+ frameFrom:"Frame from the video: ",
+ s1Audio:"Search for the song and artist name. Do they have real concerts, interviews, photos? For songs in playlists there is also Deezer's detector:",
+ s1Text:"Search whether the same text exists elsewhere. Tap the button and I will search Google for this sentence of the text:",
+ s1TextBtn:"🔎 Search the sentence on Google",
+ s1Privacy:"🔒 The image goes to another service only if you tap it yourself.",
+ s2Title:"② Look for yourself",
+ s2Intro:"I will ask you a few simple questions. Look carefully, zoom in too, and answer. At the end I will tell you what your answers show.",
+ s2Start:"👁️ Start the questions",
+ zoomHint:"Tap the image to see it large.",
+ yes:"Yes, I see it", no:"No", dk:"Not sure",
+ qLeft:"{n} questions left.",
+ r0:["🟢","You saw no sign of AI","A good sign, but not proof: the newest AIs make almost perfect results. If it matters (money, health, news), be sure to find the source."],
+ r1:["🟠","You saw a few signs","It may be AI, or it may not: real things sometimes have strange spots too. Find the source before you believe or share it."],
+ r2:["🔴","You saw many signs of AI","It was most likely made or altered with artificial intelligence. Don't share it as real unless you find a reliable source that confirms it."],
+ rYes:"The signs you saw:",
+ rDk:"You answered “Not sure” many times. Try zooming in or viewing it on a larger screen.",
+ again:"↺ Start over",
+ scamWarn:"⚠️ <b>Careful:</b> hang up and call the person yourself on their known number. Scammers copy voices with AI from a few seconds of audio.",
+ moreTitle:"📚 More checks (open in a new page)",
+ q_image:[
+  "✋ <b>Hands and fingers:</b> do you see a wrong number of fingers, or fingers merged and bent?",
+  "🔤 <b>Letters:</b> are there signs, labels or words that can't be read or make no sense?",
+  "🙂 <b>Face and skin:</b> is it too smooth, shiny, “like plastic”?",
+  "👀 <b>Eyes, teeth, ears, glasses, earrings:</b> are they uneven or strange?",
+  "💡 <b>Light and shadows:</b> do they come from different sides, or are they missing where they should be?",
+  "🌫️ <b>Background:</b> does it “melt”, look strangely blurred, or do objects merge together?",
+  "🔍 <b>Zoomed in:</b> do small details (hair, jewellery, leaves, patterns) turn into a muddle?",
+  "✨ <b>Overall:</b> does it look “too perfect”, with intense colours, like an advert or a painting?",
+  "🧭 <b>Source:</b> is it unknown who made it or who published it first?"],
+ q_video:[
+  "🙂 <b>Faces:</b> do they change slightly from moment to moment?",
+  "👄 <b>Lips:</b> do they not quite match the voice?",
+  "👁️ <b>Eyes:</b> do they blink strangely or not at all?",
+  "🌀 <b>Objects or people:</b> do they appear, vanish or change shape?",
+  "🏃 <b>Movements:</b> do they ignore physics (weight, water, fire, hair in the wind)?",
+  "✋ <b>Hands and letters:</b> do they change or make no sense?",
+  "⏱️ <b>Length:</b> is it very short (a few seconds), with a “cinematic” look?",
+  "🔲 <b>Corners:</b> is there a blurred or cropped spot, as if a logo was erased?",
+  "🧭 <b>Source:</b> is it unknown who made it or who published it first?"],
+ q_audio:[
+  "🌬️ <b>Breathing:</b> does the voice sing or speak without ever taking a breath?",
+  "🔊 <b>Sound:</b> does it sound “metallic” or wobbly on high notes or on “s” sounds?",
+  "📝 <b>Lyrics:</b> are they generic and repetitive without meaning?",
+  "🎸 <b>Instruments:</b> do they blur into each other, with no clear start and end?",
+  "🎤 <b>Artist:</b> many songs but no concerts, interviews or photos at all?",
+  "⚠️ <b>Call or message:</b> is the voice of someone you know asking for money or for haste?",
+  "🧭 <b>Source:</b> is it unknown who made it or who published it first?"],
+ q_text:[
+  "🌫️ <b>General words:</b> does it say “correct” things, but with no personal details, names or dates?",
+  "📋 <b>Layout:</b> does it have many lists, bold words and headings?",
+  "🤖 <b>Style:</b> perfect spelling but a “lifeless” style, with sentences all the same length?",
+  "🔚 <b>Ending:</b> does it end with “In conclusion…”, “To sum up…” or similar?",
+  "⚖️ <b>Opinion:</b> is it overly neutral or overly praising, with no position of its own?",
+  "🔎 <b>Facts:</b> does it mention numbers, studies or sources you can't find anywhere when you search?",
+  "🧭 <b>Source:</b> is it unknown who wrote it?"],
  textTitle:"Paste the text you want to check",
  textBtn:"Check the text",
  textNote:"⚠️ We do not “guess” from writing style. Scientific studies show that programs which do so often accuse innocent people. We only look for <b>traces</b> left by copying from an AI chat. Recognising each AI's “handwriting” is coming in a later version.",
  textEmpty:"Please write or paste a text first.",
  tv_ai:["🤖","Traces of an AI chat were found","The text contains phrases or marks that are almost always left when copying directly from an AI program."],
  tv_maybe:["🟠","Phrases often left by AI were found","This is not proof: people write like this too. But it is a reason to ask where the text comes from."],
- tv_none:["❔","No trace was found","This does NOT prove a human wrote it. It only means there are no forgotten copy marks."],
+ tv_none:["❔","No trace was found","This does NOT prove a human wrote it. It only means there are no forgotten copy marks. Take the two steps below."],
  tipsBody:`<h3>📷 Photos</h3><ul>
 <li>Look at <b>hands, fingers, ears, teeth</b>: wrong numbers or strange shapes.</li>
 <li><b>Letters and signs</b> in the background are often gibberish.</li>
@@ -317,11 +467,12 @@ en:{
 <h3>🔒 Privacy</h3>
 <p>All checking happens <b>inside your own device</b>. Nothing is uploaded anywhere. The app even works without internet.</p>
 <h3>⚖️ What it cannot do (yet)</h3>
-<ul><li>Social networks and screenshots often erase the labels. Then the answer is “I cannot know”.</li>
+<ul><li>Social networks and screenshots often erase the labels. Then the app helps you with two steps: finding the source and looking for the signs with your own eyes.</li>
 <li>The invisible SynthID mark can only be read by Google's service, so we send you there.</li>
 <li>Here we check that a C2PA signature exists, not its cryptographic validity. The “Content Credentials” link offers full verification.</li></ul>
 <h3>🛤️ Next stages</h3>
-<ul><li>An AI music detector inside the app.</li>
+<ul><li>Automatic checking of the image itself by a trained detector, giving a probability, not certainty.</li>
+<li>An AI music detector inside the app.</li>
 <li>Recognising each AI's “handwriting” in Greek, a field that has barely been studied.</li></ul>
 <h3>📚 Sources of our research</h3>
 <ul class="src">
@@ -332,7 +483,7 @@ en:{
 <li><a href="https://www.digitaltrends.com/computing/research-shows-you-must-not-put-too-much-faith-in-ai-text-detectors/" target="_blank" rel="noopener">University of Florida (2026): text detectors make many mistakes</a></li>
 <li><a href="https://c2pa.org/" target="_blank" rel="noopener">C2PA: the open standard for content provenance</a></li></ul>`,
  privacy:"🔒 Your files never leave your device.",
- writeMe:"Write to me", mailBody:"Dear Mr. Christos,", version:"Version 2 · 28-11-2026"
+ writeMe:"Write to me", mailBody:"Dear Mr. Christos,", version:"Version 3 · 12-12-2026"
 }};
 
 /* ============ ΓΛΩΣΣΑ ============ */
@@ -534,23 +685,130 @@ function renderFile(st){
   if(!st.res){h+='<div class="spinner">'+t('reading')+'</div></div>';out.innerHTML=h;return;}
   const v=t('v_'+st.res.verdict);
   h+='<div class="verdict v-'+st.res.verdict+'"><div class="em">'+v[0]+'</div><h2>'+v[1]+'</h2><p>'+v[2]+'</p></div>';
+  h+=stepsHTML(st);
   h+='<h3>'+t('found')+'</h3>';
   const allSig=(st.extra||[]).concat(st.res.sig);
   if(allSig.length){h+='<ul class="sig">';allSig.forEach(s=>h+='<li class="'+s.lvl+'">'+esc(s[lang])+'</li>');h+='</ul>';}
   else h+='<p>'+t('nothingFound')+'</p>';
-  h+='<h3>'+t('next')+'</h3><div class="links">';
+  h+='<h3>'+t('moreTitle')+'</h3><div class="links">';
   h+='<a href="https://contentcredentials.org/verify" target="_blank" rel="noopener">'+t('l_cc')+'</a>';
   h+='<a href="https://deepmind.google/models/synthid/" target="_blank" rel="noopener">'+t('l_synth')+'</a>';
-  if(kind==='image') h+='<a href="https://lens.google.com/" target="_blank" rel="noopener">'+t('l_lens')+'</a>';
   if(kind==='audio') h+='<a href="https://www.deezer.com/explore/ai-music-detector/" target="_blank" rel="noopener">'+t('l_deezer')+'</a>';
   h+='</div></div>';
   out.innerHTML=h;
 }
 
-async function handleFile(f,extra){
+/* ============ ΔΥΟ ΒΗΜΑΤΑ: ① ΒΡΕΣ ΤΗΝ ΠΗΓΗ ② ΚΟΙΤΑ ΚΙ ΕΣΥ ============ */
+function kindOf(f){
+  const k=(f.type||'').split('/')[0];
+  if(k==='image'||k==='video'||k==='audio') return k;
+  const n=(f.name||'').toLowerCase();
+  if(/\.(jpe?g|png|webp|heic|heif|avif|gif|tiff?)$/.test(n)) return 'image';
+  if(/\.(mp4|mov|webm|m4v)$/.test(n)) return 'video';
+  if(/\.(mp3|wav|m4a|flac|ogg|aac)$/.test(n)) return 'audio';
+  return '';
+}
+function lnk(href,html){return '<a href="'+esc(href)+'" target="_blank" rel="noopener">'+html+'</a>';}
+function shareCopy(f){
+  const ext=((f.type||'image/jpeg').split('/')[1]||'jpg').split(';')[0].replace('jpeg','jpg');
+  return new File([f],'image.'+ext,{type:f.type||'image/jpeg'});
+}
+function canShareFile(f){
+  try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[shareCopy(f)]}));}catch(e){return false;}
+}
+function sourceHTML(st){
+  const k=st.kind; let h='';
+  if(k==='image'){
+    h+='<p>'+t('s1Img')+'</p>';
+    if(st.src){
+      const u=encodeURIComponent(st.src);
+      h+='<p>'+t('s1Url')+'</p><div class="links">'
+        +lnk('https://lens.google.com/uploadbyurl?url='+u,'<b>Google Lens</b>')
+        +lnk('https://tineye.com/search?url='+u,'<b>TinEye</b>')
+        +lnk('https://www.bing.com/images/search?view=detailv2&iss=sbi&q=imgurl:'+u,'<b>Bing</b>')
+        +lnk('https://yandex.com/images/search?rpt=imageview&url='+u,'<b>Yandex</b>')+'</div>';
+    } else {
+      if(canShareFile(st.file)) h+='<button class="big" data-act="share">'+t('s1Share')+'</button><div class="hint">'+t('s1ShareHint')+'</div><br>';
+      h+='<p>'+t('s1Manual')+'</p><div class="links">'
+        +lnk('https://images.google.com/','<b>Google</b> (images.google.com)')
+        +lnk('https://tineye.com/','<b>TinEye</b> (tineye.com)')
+        +lnk('https://www.bing.com/visualsearch','<b>Bing</b> (bing.com/visualsearch)')+'</div>';
+    }
+    h+='<div class="hint">'+t('s1Privacy')+'</div>';
+  } else if(k==='video'){
+    h+='<p>'+t('s1Video')+'</p><button class="big" data-act="frame">'+t('s1Frame')+'</button><div class="hint" id="frameMsg"></div>';
+  } else if(k==='audio'){
+    h+='<p>'+t('s1Audio')+'</p><div class="links">'+lnk('https://www.deezer.com/explore/ai-music-detector/',t('l_deezer'))+'</div>';
+  } else if(k==='text'){
+    h+='<p>'+t('s1Text')+'</p><div class="note" style="margin:0 0 6px">«'+esc(st.phrase)+'»</div>'
+      +'<a class="big" style="text-align:center;text-decoration:none" href="https://www.google.com/search?q='+encodeURIComponent('"'+st.phrase+'"')+'" target="_blank" rel="noopener">'+t('s1TextBtn')+'</a>';
+  }
+  return h;
+}
+function chkHTML(st){
+  const qs=t('q_'+st.kind), c=st.chk;
+  if(!c.open) return '<p>'+t('s2Intro')+'</p><button class="big alt" data-act="open">'+t('s2Start')+' ('+qs.length+')</button>';
+  let h='';
+  if(st.kind==='image'&&st.url) h+='<a class="thumb" href="'+st.url+'" target="_blank"><img src="'+st.url+'" alt=""></a><div class="hint center" style="margin:0 0 10px">'+t('zoomHint')+'</div>';
+  qs.forEach((q,i)=>{
+    h+='<div class="q"><div class="qt">'+q+'</div><div class="qa">';
+    ['y','n','d'].forEach(k=>{h+='<button data-act="ans" data-i="'+i+'" data-v="'+k+'" class="'+k+(c.ans[i]===k?' sel':'')+'">'+t({y:'yes',n:'no',d:'dk'}[k])+'</button>';});
+    h+='</div></div>';
+  });
+  const n=Object.keys(c.ans).length;
+  if(n<qs.length){h+='<div class="hint center">'+t('qLeft').replace('{n}',qs.length-n)+'</div>';return h;}
+  const yes=[],dk=[];
+  qs.forEach((q,i)=>{if(c.ans[i]==='y')yes.push(q);if(c.ans[i]==='d')dk.push(q);});
+  const lvl=yes.length>=3?2:yes.length>=1?1:0, r=t('r'+lvl);
+  h+='<div class="verdict '+['v-human','v-maybeai','v-ai'][lvl]+'" style="margin-top:14px"><div class="em">'+r[0]+'</div><h2>'+r[1]+'</h2><p>'+r[2]+'</p>';
+  if(yes.length) h+='<p style="margin-top:10px"><b>'+t('rYes')+'</b></p><ul style="margin:4px 0 0;padding-left:22px">'+yes.map(q=>'<li>'+q.replace(/<b>|<\/b>/g,'').replace(/:.*$/,'')+'</li>').join('')+'</ul>';
+  h+='</div>';
+  if(yes.some(q=>q.indexOf('⚠️')===0)) h+='<div class="warn">'+t('scamWarn')+'</div>';
+  if(dk.length*2>=qs.length) h+='<div class="note">'+t('rDk')+'</div>';
+  h+='<button class="again" data-act="reset">'+t('again')+'</button>';
+  return h;
+}
+function stepsHTML(st){
+  if(!st.kind) return '';
+  return '<h3>'+t('nowTitle')+'</h3>'
+    +'<div class="step"><h3>'+t('s1Title')+'</h3>'+sourceHTML(st)+'</div>'
+    +'<div class="step"><h3>'+t('s2Title')+'</h3><div id="chk">'+chkHTML(st)+'</div></div>';
+}
+function curState(){return lastMode==='file'?lastFile:lastMode==='text'?lastText:null;}
+async function grabFrame(st){
+  const v=document.querySelector('#out video'), msg=document.getElementById('frameMsg');
+  if(!v||!v.videoWidth||v.readyState<2){if(msg)msg.innerHTML=t('s1FrameWait');return;}
+  try{
+    const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight;
+    c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    const b=await new Promise(res=>c.toBlob(res,'image/jpeg',0.92));
+    if(!b){if(msg)msg.innerHTML=t('s1FrameWait');return;}
+    const name=st.file.name||'video';
+    handleFile(new File([b],(lang==='el'?'καρέ':'frame')+'.jpg',{type:'image/jpeg'}),
+      [{lvl:'info',el:T.el.frameFrom+name,en:T.en.frameFrom+name}]);
+  }catch(e){if(msg)msg.innerHTML=t('s1FrameWait');}
+}
+document.getElementById('out').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b)return;
+  const st=curState(); if(!st||!st.chk)return;
+  const act=b.dataset.act, box=()=>document.getElementById('chk');
+  if(act==='open'){st.chk.open=true; box().innerHTML=chkHTML(st); box().scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(act==='ans'){st.chk.ans[+b.dataset.i]=b.dataset.v; const y=window.scrollY; box().innerHTML=chkHTML(st); window.scrollTo(0,y);}
+  else if(act==='reset'){st.chk.ans={}; box().innerHTML=chkHTML(st); box().scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(act==='share'){navigator.share({files:[shareCopy(st.file)]}).catch(()=>{});}
+  else if(act==='frame'){grabFrame(st);}
+});
+function pickPhrase(s){
+  const parts=s.replace(/\s+/g,' ').split(/[.!;?·\n]+/).map(x=>x.trim()).filter(x=>x.split(' ').length>=5);
+  let p=parts.sort((a,b)=>b.length-a.length)[0]||s.replace(/\s+/g,' ').trim();
+  const w=p.replace(/["«»“”]/g,'').split(' ');
+  return w.slice(0,14).join(' ').replace(/[.,;:!?·]+$/,'');
+}
+
+async function handleFile(f,extra,src){
   if(!f)return;
   if(lastFile&&lastFile.url) URL.revokeObjectURL(lastFile.url);
-  const st={file:f,url:null,res:null,extra:extra||[]};
+  const st={file:f,url:null,res:null,extra:extra||[],kind:kindOf(f),src:src||null,chk:{open:false,ans:{}}};
   lastMode='file';
   try{st.url=URL.createObjectURL(f);}catch(e){}
   lastFile=st; renderFile(st);
@@ -594,6 +852,7 @@ function renderText(r){
   const v=t('tv_'+r.verdict), cls={ai:'v-ai',maybe:'v-maybeai',none:'v-unknown'}[r.verdict];
   let h='<div class="card"><div class="verdict '+cls+'"><div class="em">'+v[0]+'</div><h2>'+v[1]+'</h2><p>'+v[2]+'</p></div>';
   if(r.sig.length){h+='<h3>'+t('foundText')+'</h3><ul class="sig">';r.sig.forEach(s=>h+='<li class="'+s.lvl+'">'+esc(s[lang])+'</li>');h+='</ul>';}
+  h+=stepsHTML(r);
   h+='<div class="note">'+t('textNote')+'</div></div>';
   document.getElementById('out').innerHTML=h;
 }
@@ -649,7 +908,7 @@ async function checkLink(raw){
     if(!MEDIA_RE.test(type)) type=/\.(mp4|mov|webm)$/i.test(name)?'video/mp4':/\.(mp3|wav|m4a|ogg|flac)$/i.test(name)?'audio/mpeg':'image/jpeg';
     const f=new File([res.blob],name,{type:type});
     const extra=[{lvl:'info',el:t2('el','fromLink')+u.hostname+(res.fromPage?' — '+t2('el','fromPage'):''),en:t2('en','fromLink')+u.hostname+(res.fromPage?' — '+t2('en','fromPage'):'')}];
-    handleFile(f,extra);
+    handleFile(f,extra,MEDIA_RE.test(type)&&type.indexOf('image/')===0?res.url:null);
   }catch(e){ showMsg({key:'e_'+(typeof e==='string'?e:'status')}); }
 }
 function t2(l,k){return T[l][k];}
@@ -659,7 +918,7 @@ function handleAnyText(s){
   s=(s||'').trim(); if(!s){showMsg({key:'textEmpty'});return;}
   const m=s.match(/^(https?:\/\/\S+)$/i) || (s.length<600&&s.split(/\s+/).length<=12&&s.match(/(https?:\/\/[^\s"'<>]+)/i));
   if(m){checkLink(m[1]);return;}
-  lastText=analyzeText(s); lastMode='text'; renderText(lastText); scrollOut();
+  lastText=analyzeText(s); lastText.kind='text'; lastText.phrase=pickPhrase(s); lastText.chk={open:false,ans:{}}; lastMode='text'; renderText(lastText); scrollOut();
 }
 document.getElementById('anyBtn').onclick=()=>handleAnyText(document.getElementById('anyIn').value);
 document.getElementById('anyIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();handleAnyText(e.target.value);}});
