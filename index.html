@@ -2,6 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
+<script>/* 27-12-2026: ανοίγει στα ελληνικά. Κύπρος, Ελλάδα ή συσκευή στα ελληνικά: σε κάθε νέο άνοιγμα. Αλλού: κρατά τη γλώσσα που διάλεξε ο ίδιος ο επισκέπτης */(function(){try{var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var home=/Nicosia|Famagusta|Athens/.test(z)||/^el/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''),K={'aai_lang':'el'};for(var k in K){if(sessionStorage.getItem('anoigma-'+k))continue;sessionStorage.setItem('anoigma-'+k,'1');if(home||localStorage.getItem(k)===null)localStorage.setItem(k,K[k])}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Αλήθεια ή AI;</title>
 <meta name="description" content="Έλεγξε αν μια φωτογραφία, ένα βίντεο, ένα τραγούδι ή ένα κείμενο φτιάχτηκε με τεχνητή νοημοσύνη. Δωρεάν, χωρίς να φεύγει τίποτα από τη συσκευή σου.">
@@ -412,7 +413,7 @@ en:{
 /* ============ ΓΛΩΣΣΑ ============ */
 let lang=null;
 try{lang=localStorage.getItem('aai_lang')}catch(e){}
-if(lang!=='el'&&lang!=='en') lang=(navigator.language||'').toLowerCase().indexOf('el')===0?'el':'en';
+if(lang!=='el'&&lang!=='en') lang='el';
 const t=k=>(T[lang][k]!==undefined?T[lang][k]:T.el[k]);
 let lastFile=null,lastText=null;
 function applyLang(){
